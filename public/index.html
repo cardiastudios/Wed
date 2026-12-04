@@ -8578,6 +8578,29 @@ document.addEventListener('DOMContentLoaded', function () {
 
 </style>
 
+<style id="cardia-whatsapp-floating-style">
+.cardia-whatsapp-floating {
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #25d366;
+  color: #fff;
+  box-shadow: 0 4px 16px rgba(0,0,0,.15);
+  text-decoration: none;
+  z-index: 1000;
+  transition: background .2s ease, transform .2s ease;
+}
+.cardia-whatsapp-floating svg { width: 26px; height: 26px; display: block; fill: currentColor; }
+.cardia-whatsapp-floating:hover { background: #20bd5a; transform: translateY(-2px); color: #fff; }
+.cardia-whatsapp-floating:focus-visible { outline: 3px solid #128c7e; outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) { .cardia-whatsapp-floating { transition: none; } }
+</style>
 </head>
 <body>
 <!-- NAV -->
@@ -9220,6 +9243,25 @@ document.addEventListener('DOMContentLoaded', function () {
 <span class="bs-card-link">View theme</span>
 </div>
 </a>
+<!-- White Floral Book -->
+<a class="bs-card reveal" data-template="WB2" href="https://www.cardiastudios.com/templates2/White_floral_book%20_PR.html" style="--bs-grad: radial-gradient(ellipse at 50% 70%, rgba(190,170,143,.20) 0%, rgba(255,250,240,.14) 70%, transparent 100%);" target="_blank" rel="noopener" aria-label="View White Floral Book template">
+<div class="bs-card-visual">
+<div class="bs-template-id">WB2</div>
+<div class="bs-png-stack">
+<div class="bs-phone-frame">
+<img class="bs-png-main" src="https://www.cardiastudios.com/AB/WB2_1.webp" alt="White Floral Book book invitation cover preview" loading="lazy" decoding="async"/>
+</div>
+<img class="bs-png-inner one" src="https://www.cardiastudios.com/AB/WB2_2.webp" alt="White Floral Book first inner page preview" loading="lazy" decoding="async"/>
+<img class="bs-png-inner two" src="https://www.cardiastudios.com/AB/WB2_3.webp" alt="White Floral Book second inner page preview" loading="lazy" decoding="async"/>
+</div>
+</div>
+<div class="bs-card-info">
+<div class="bs-card-name">White floral book</div>
+<div class="template-id-note">Template ID: WB2</div>
+<div class="bs-card-desc">A timeless white floral book invitation with delicate botanical details and a romantic, elegant finish.</div>
+<span class="bs-card-link">View theme</span>
+</div>
+</a>
 <!-- French Village -->
 <a class="bs-card reveal" href="https://www.cardiastudios.com/templates2/French_village_book.html" style="--bs-grad: radial-gradient(ellipse at 50% 70%, rgba(196,132,138,.20) 0%, rgba(245,224,228,.12) 70%, transparent 100%);" target="_blank" rel="noopener" aria-label="View French Village template">
 <div class="bs-card-visual">
@@ -9296,6 +9338,8 @@ document.addEventListener('DOMContentLoaded', function () {
 <span class="bs-card-link">View theme</span>
 </div>
 </a>
+
+
 
 <!-- Special Editions -->
 <div class="special-editions-heading reveal">
@@ -12260,5 +12304,11 @@ if (document.readyState === 'loading') {
 })();
 </script>
 
+<!-- Floating WhatsApp Business contact -->
+<a class="cardia-whatsapp-floating" href="https://wa.me/96179407887" target="_blank" rel="noopener noreferrer" aria-label="Contact Cardia Studios on WhatsApp" title="Chat on WhatsApp">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+    <path d="M12.04 2a9.84 9.84 0 0 0-8.53 14.75L2 22l5.38-1.41A9.84 9.84 0 1 0 12.04 2Zm0 17.98a8.17 8.17 0 0 1-4.17-1.14l-.3-.18-3.19.84.85-3.1-.2-.32a8.16 8.16 0 1 1 7.01 3.9Zm4.48-6.11c-.25-.12-1.46-.72-1.69-.8-.22-.08-.39-.12-.55.12-.16.25-.64.8-.78.97-.14.16-.29.18-.53.06-.25-.12-1.04-.38-1.98-1.22-.73-.65-1.23-1.46-1.37-1.71-.14-.24-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.16-.25.24-.41.08-.17.04-.31-.02-.43-.06-.12-.55-1.34-.76-1.83-.2-.48-.4-.41-.55-.42h-.47c-.16 0-.43.06-.65.31-.23.24-.86.84-.86 2.05s.88 2.38 1 2.54c.12.17 1.73 2.64 4.19 3.7.58.25 1.04.4 1.4.51.59.19 1.12.16 1.55.1.47-.07 1.46-.6 1.67-1.17.2-.57.2-1.06.14-1.17-.06-.1-.22-.16-.47-.28Z"/>
+  </svg>
+</a>
 </body>
 </html>
