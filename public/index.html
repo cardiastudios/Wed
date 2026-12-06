@@ -8876,6 +8876,8 @@ document.addEventListener('DOMContentLoaded', function () {
 .cardia-promo-pointer {position:absolute;top:-8px;left:50%;transform:translateX(-50%);width:22px;height:30px;background:#34271c;clip-path:polygon(0 0,100% 0,50% 100%);z-index:2;}
 .cardia-promo-action {display:inline-flex;align-items:center;justify-content:center;min-height:43px;padding:10px 23px;border:0;border-radius:999px;background:#2a2018;color:#e7c97b;font:500 .9rem/1.4 "Jost",sans-serif;text-decoration:none;cursor:pointer;}
 .cardia-promo-action:disabled{opacity:.6;cursor:default;}
+/* Keep the redemption and browsing actions visually separate. */
+#cardia-promo-done:not([hidden]) {display:flex;width:fit-content;max-width:100%;margin:14px auto 0;}
 .cardia-promo-terms {font-size:.72rem;line-height:1.5;color:#796a5d;margin:12px auto 0;}
 .cardia-promo-result {margin-top:10px;}
 .cardia-promo-result p {font-size:.86rem;line-height:1.5;color:#645344;margin:5px 0 10px;}
@@ -10162,7 +10164,7 @@ document.addEventListener('DOMContentLoaded', function () {
     <h2>What Couples Say</h2>
     <p>Real stories from our happiest clients</p>
     <div class="reviews-rating-summary">
-      <div class="reviews-big-num">5.0</div>
+      <div class="reviews-big-num">4.9</div>
       <div class="reviews-stars-col">
         <div class="stars-row" aria-label="Five-star rating">
           <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
