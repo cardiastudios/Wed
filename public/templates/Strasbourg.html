@@ -5051,6 +5051,19 @@ body::before{
 }
 
 </style>
+<style id="dayNightStyles">
+#dayNightBtn { position:absolute; right:16px; bottom:120px; z-index:450; width:48px; height:48px; border-radius:50%; border:1px solid rgba(255,255,255,.65); background:rgba(255,245,230,.82); color:#4a2e1a; display:grid; place-items:center; cursor:pointer; box-shadow:0 8px 24px rgba(40,25,15,.22); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); touch-action:manipulation; }
+#dayNightBtn svg { width:23px; height:23px; pointer-events:none; }
+#dayNightBtn .night-icon { display:none; }
+#stage.is-morning #dayNightBtn .night-icon { display:block; }
+#stage.is-morning #dayNightBtn .day-icon { display:none; }
+#stage.assets-loading #dayNightBtn { visibility:hidden; }
+#dayNightBtn:disabled { opacity:.55; cursor:wait; }
+#dayNightBtn:focus-visible { outline:2px solid white; outline-offset:3px; }
+#cityLights, .l-Stars { transition:opacity .35s ease; }
+#stage.is-morning #cityLights, #stage.is-morning .l-Stars { opacity:0 !important; }
+@media (max-width:600px), (pointer:coarse) { #dayNightBtn { right:calc(14px + env(safe-area-inset-right)); bottom:calc(116px + env(safe-area-inset-bottom)); } }
+</style>
 </head>
 <body>
 
@@ -5067,6 +5080,10 @@ body::before{
   <source src="https://www.cardiastudios.com/media/Music__Indila_Love_Story.mp3" type="audio/mpeg">
 </audio>
 <button id="musicBtn" type="button" aria-label="Play or pause music">♪</button>
+<button id="dayNightBtn" type="button" aria-label="Switch to morning" title="Switch to morning" aria-pressed="false">
+<svg class="day-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M4.9 4.9 7 7m10 10 2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>
+<svg class="night-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 15.1A9 9 0 0 1 8.9 3.2 9 9 0 1 0 20.8 15.1Z"/></svg>
+</button>
 <img id="travelGondola"
      src="https://www.cardiastudios.com/media/strasbourg__Gondola3.webp"
      alt="">
@@ -5101,7 +5118,7 @@ body::before{
        
        
          <img id="bg-sky-base"
-       src="https://www.cardiastudios.com/media/strasbourg__Sky4.webp"
+       src="https://www.cardiastudios.com/media/strasbourg__Sky_aurora.webp"
        alt="">
        
        
@@ -6754,6 +6771,57 @@ body::before{
   lightsLayer.appendChild(frag);
 })();
 
+</script>
+<script id="dayNightScript">
+(function(){
+  const stage = document.getElementById('stage');
+  const button = document.getElementById('dayNightBtn');
+  const base = 'https://www.cardiastudios.com/media/';
+  const pairs = [
+    ['#bg-sky, #bg-sky-mirror', 'strasbourg__Strasbourg3.webp', 'strasbourg_city_morning.webp'],
+    ['#bg-sky-base, #bg-sky-aurora-left, #bg-sky3', 'strasbourg__Sky_aurora.webp', 'strasbourg__morning_sky.webp'],
+    ['#bg-sea, #bg-sea1, #bg-sea2, #bg-sea3, #bg-sea4, #bg-sea5, #bg-sea6, #bg-sea7, #bg-sea8, #bg-sea9', 'strasbourg__Ice.webp', 'River_morning.webp']
+  ];
+  const cache = new Map();
+  let morning = false;
+  function preload(url) {
+    if (cache.has(url)) return cache.get(url);
+    const promise = new Promise((resolve,reject) => {
+      const img = new Image();
+      const timer = setTimeout(() => reject(new Error('Image timed out')), 30000);
+      img.onload = async () => { try { if(img.decode) await img.decode(); clearTimeout(timer); resolve(img); } catch(e) { clearTimeout(timer); reject(e); } };
+      img.onerror = () => { clearTimeout(timer); reject(new Error('Image unavailable')); };
+      img.src = url;
+    });
+    cache.set(url,promise);
+    promise.catch(() => cache.delete(url));
+    return promise;
+  }
+  function prepare(mode) { return Promise.all(pairs.map(pair => preload(base + pair[mode ? 2 : 1]))); }
+  // Warm the alternate scene independently of the strict invitation loader.
+  function warmMorning(){ prepare(true).catch(() => {}); }
+  if (document.readyState === 'complete') warmMorning();
+  else window.addEventListener('load', warmMorning, {once:true});
+  button.addEventListener('click', async function(e){
+    e.stopPropagation();
+    if(button.disabled || stage.classList.contains('assets-loading')) return;
+    button.disabled = true;
+    button.setAttribute('aria-busy','true');
+    const next = !morning;
+    try {
+      await prepare(next);
+      pairs.forEach(pair => document.querySelectorAll(pair[0]).forEach(img => { img.src = base + pair[next ? 2 : 1]; }));
+      morning = next;
+      stage.classList.toggle('is-morning', morning);
+      button.setAttribute('aria-pressed', String(morning));
+      button.title = morning ? 'Switch to night' : 'Switch to morning';
+      button.setAttribute('aria-label', button.title);
+    } catch(error) {
+      console.warn('[Cardia] Scene unavailable:', error);
+      alert('The alternate scene could not load. Please try again.');
+    } finally { button.disabled = false; button.removeAttribute('aria-busy'); }
+  });
+})();
 </script>
 </body>
 </html>
