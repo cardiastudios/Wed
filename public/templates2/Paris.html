@@ -194,7 +194,22 @@ form .glass { justify-self:start; }
 .stage:not(.past-eiffel) .sky-moon { transition:none; }
 @media (prefers-reduced-motion:reduce) { .sky-moon { transition:none; } }
 .asset-progress { display:block; width:min(100%,235px); height:8px; margin:13px auto 0; accent-color:#e5bc83; }
-  </style>
+  
+/* Keep tile z-order inside its plane so it cannot cover the pedestrian lane. */
+.scene .far { z-index:0; }
+.scene .city { z-index:1; }
+.scene .water { z-index:2; }
+.scene .promenade { z-index:3; }
+.scene .life { z-index:4; }
+.scene .foreground { z-index:5; }
+.scene .light { z-index:6; }
+.scene .markers { z-index:7; }
+.view.touch-dragging .cloud,
+.view.touch-dragging .ripples,
+.view.touch-dragging .water-bed::before,
+.view.touch-dragging .river-reflection,
+.view.touch-dragging .actor-walk { animation-play-state:paused; }
+</style>
 </head>
 <body>
   <main id="stage" class="stage" aria-label="Paris wedding invitation">
@@ -342,7 +357,7 @@ window.createParis = function createParis(stage, onCamera, onExplore=()=>{}) {
   const modes=["day","night"], roots={}, layers={};
   const imgCache=new Map(), installed=new Set();
   let mode="day", offset=0,target=0,scale=1,span=390,opened=false,drag=null,arrival=390;
-  let camFrame=0,lastCameraTime=0,ambientFrame=0,oldTime=0,lifeTime=0,lastAmbient=0,flight=0;
+  let camFrame=0,lastCameraTime=0,touch=null,touchFrame=0,blockTouchClick=false,touchMode=matchMedia("(pointer: coarse)").matches,ambientFrame=0,oldTime=0,lifeTime=0,lastAmbient=0,flight=0;
   let switching=false, preloadTimer=0, sparkTimer=0;
   const actors=[];
   const visibility=typeof IntersectionObserver==="function"?new IntersectionObserver(entries=>{
@@ -467,8 +482,10 @@ window.createParis = function createParis(stage, onCamera, onExplore=()=>{}) {
     if(past!==afterEiffel){afterEiffel=past;stage.classList.toggle("past-eiffel",past);}
     // Move the full scene as one layer. Only the distant and foreground layers need independent parallax.
     scene.style.transform="scale("+scale+") translate3d("+(-offset)+"px,0,0)";
-    farLayer.style.transform="translate3d("+(offset*.045)+"px,0,0)";
-    foregroundLayer.style.transform="translate3d("+(-offset*.018)+"px,0,0)";
+    if(!touchMode){
+      farLayer.style.transform="translate3d("+(offset*.045)+"px,0,0)";
+      foregroundLayer.style.transform="translate3d("+(-offset*.018)+"px,0,0)";
+    }
     onCamera({center:offset+span/2});
     if(reduced.matches&&opened)drawActors();
   }
@@ -512,7 +529,8 @@ window.createParis = function createParis(stage, onCamera, onExplore=()=>{}) {
     aim(drag.base+movement*drag.gain/scale);
   }
   view.addEventListener("pointerdown",e=>{
-    if(!opened||e.button!==0||!e.isPrimary||e.target.closest("a"))return;
+    if(!opened||e.pointerType==="touch"||e.button!==0||!e.isPrimary||e.target.closest("a"))return;
+    blockTouchClick=false;
     drag={id:e.pointerId,start:e.clientX,base:target,gain:e.pointerType==="touch"?1.4:1.5,active:false};
   });
   view.addEventListener("pointermove",pointer);
@@ -522,6 +540,52 @@ window.createParis = function createParis(stage, onCamera, onExplore=()=>{}) {
   }
   for(const type of ["pointerup","pointercancel","pointerleave","lostpointercapture"])
     view.addEventListener(type,e=>{if(type!=="pointerleave"||!view.hasPointerCapture(e.pointerId))end(e);});
+  function paintTouch(){
+    touchFrame=0;
+    offset=target;
+    paint();
+  }
+  view.addEventListener("touchstart",e=>{
+    blockTouchClick=false;
+    if(!opened||e.touches.length!==1)return;
+    cancelAnimationFrame(camFrame);camFrame=lastCameraTime=0;
+    target=offset;
+    touch={start:e.touches[0].clientX,base:offset,active:false,marker:e.target.closest(".marker")};
+  },{passive:true});
+  view.addEventListener("touchmove",e=>{
+    if(!touch||e.touches.length!==1)return;
+    const dx=touch.start-e.touches[0].clientX;
+    if(!touch.active){
+      if(Math.abs(dx)<4)return;
+      onExplore();touch.active=true;touchMode=true;blockTouchClick=true;
+      farLayer.style.transform=foregroundLayer.style.transform="";
+      view.classList.add("touch-dragging");
+    }
+    // One compositor update per display frame, with no easing backlog while holding a finger down.
+    target=clamp(touch.base+dx*1.4/scale,0,limit());
+    if(!touchFrame)touchFrame=requestAnimationFrame(paintTouch);
+  },{passive:true});
+  function endTouch(e){
+    if(!touch)return;
+    if(touch.active){
+      cancelAnimationFrame(touchFrame);paintTouch();updateVisibleTiles();
+      view.classList.remove("touch-dragging");
+    }
+    else if(e.type==="touchend"&&touch.marker){
+      const p=e.changedTouches[0];
+      if(p&&document.elementFromPoint(p.clientX,p.clientY)?.closest(".marker")===touch.marker){
+        touch.marker.click();
+        blockTouchClick=true;
+      }
+    }
+    touch=null;
+  }
+  view.addEventListener("touchend",endTouch,{passive:true});
+  view.addEventListener("touchcancel",endTouch,{passive:true});
+  view.addEventListener("click",e=>{
+    if(blockTouchClick&&e.detail!==0){e.preventDefault();e.stopImmediatePropagation();}
+    blockTouchClick=false;
+  },true);
   view.addEventListener("wheel",e=>{
     if(!opened)return;
     const delta=(Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY)*(e.deltaMode===1?16:1);
@@ -610,7 +674,7 @@ window.createParis = function createParis(stage, onCamera, onExplore=()=>{}) {
     if(!oldTime)oldTime=now;
     if(!reduced.matches)lifeTime+=Math.min(.09,(now-oldTime)/1000);
     oldTime=now;
-    drawActors();
+    if(!touch?.active)drawActors();
     if(!reduced.matches)ambientFrame=requestAnimationFrame(t=>{
       if(t-lastAmbient>=(drag?.active?65:32)){lastAmbient=t;ambient(t);}
       else ambientFrame=requestAnimationFrame(ambient);
