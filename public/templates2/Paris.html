@@ -204,17 +204,20 @@ form .glass { justify-self:start; }
 .scene .foreground { z-index:5; }
 .scene .light { z-index:6; }
 .scene .markers { z-index:7; }
-.view.touch-dragging .cloud,
-.view.touch-dragging .ripples,
-.view.touch-dragging .water-bed::before,
-.view.touch-dragging .river-reflection,
-.view.touch-dragging .actor-walk { animation-play-state:paused; }
+
+.sky-stars { position:absolute; inset:0; pointer-events:none; opacity:0; transition:opacity .7s; }
+.night .sky-stars { opacity:.85; }
+.sky-stars i { position:absolute; width:var(--star-size); height:var(--star-size); border-radius:50%; background:#ffefd0; box-shadow:0 0 5px #fff0cf88; opacity:.25; }
+.night .sky-stars i { animation:sky-twinkle var(--star-period) var(--star-delay) ease-in-out infinite; }
+@keyframes sky-twinkle { 0%,100% { opacity:.18; transform:scale(.78); } 52% { opacity:.95; transform:scale(1.18); } }
+@media (prefers-reduced-motion:reduce) { .sky-stars { transition:none; } .night .sky-stars i { opacity:.55; } }
 </style>
 </head>
 <body>
   <main id="stage" class="stage" aria-label="Paris wedding invitation">
     <div id="view" class="view" tabindex="0" aria-describedby="hint">
       <div id="sky" class="sky" aria-hidden="true"></div>
+      <div class="sky-stars" aria-hidden="true"><i style="left:7%;top:9%;--star-size:3px;--star-period:3.60s;--star-delay:-0.00s"></i><i style="left:13%;top:22%;--star-size:2px;--star-period:4.08s;--star-delay:-0.71s"></i><i style="left:20%;top:5%;--star-size:2px;--star-period:4.56s;--star-delay:-1.42s"></i><i style="left:23%;top:33%;--star-size:2px;--star-period:5.04s;--star-delay:-2.13s"></i><i style="left:30%;top:14%;--star-size:2px;--star-period:5.52s;--star-delay:-2.84s"></i><i style="left:36%;top:24%;--star-size:3px;--star-period:6.00s;--star-delay:-3.55s"></i><i style="left:42%;top:8%;--star-size:2px;--star-period:6.48s;--star-delay:-4.26s"></i><i style="left:49%;top:19%;--star-size:2px;--star-period:3.60s;--star-delay:-4.97s"></i><i style="left:54%;top:30%;--star-size:2px;--star-period:4.08s;--star-delay:-5.68s"></i><i style="left:61%;top:11%;--star-size:2px;--star-period:4.56s;--star-delay:-6.39s"></i><i style="left:66%;top:25%;--star-size:3px;--star-period:5.04s;--star-delay:-7.10s"></i><i style="left:72%;top:5%;--star-size:2px;--star-period:5.52s;--star-delay:-7.81s"></i><i style="left:77%;top:17%;--star-size:2px;--star-period:6.00s;--star-delay:-8.52s"></i><i style="left:84%;top:24%;--star-size:2px;--star-period:6.48s;--star-delay:-9.23s"></i><i style="left:91%;top:11%;--star-size:2px;--star-period:3.60s;--star-delay:-9.94s"></i><i style="left:94%;top:33%;--star-size:3px;--star-period:4.08s;--star-delay:-10.65s"></i></div>
       <div class="cloud" aria-hidden="true"></div>
       <div class="sky-moon" aria-hidden="true"></div>
       <div id="scene" class="scene">
@@ -674,9 +677,9 @@ window.createParis = function createParis(stage, onCamera, onExplore=()=>{}) {
     if(!oldTime)oldTime=now;
     if(!reduced.matches)lifeTime+=Math.min(.09,(now-oldTime)/1000);
     oldTime=now;
-    if(!touch?.active)drawActors();
+    drawActors();
     if(!reduced.matches)ambientFrame=requestAnimationFrame(t=>{
-      if(t-lastAmbient>=(drag?.active?65:32)){lastAmbient=t;ambient(t);}
+      if(t-lastAmbient>=32){lastAmbient=t;ambient(t);}
       else ambientFrame=requestAnimationFrame(ambient);
     });
   }
