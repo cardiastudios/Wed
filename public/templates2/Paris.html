@@ -349,6 +349,17 @@ window.weddingAsset = function weddingAsset(file) {
 };
 
 /* PANORAMA AND RSVP ENGINE */
+async function loadUntilReady(loadAsset){
+  let delay=1000;
+  for(;;){
+    try{return await loadAsset();}
+    catch{
+      await new Promise(resolve=>setTimeout(resolve,delay));
+      delay=Math.min(delay*2,15000);
+    }
+  }
+}
+
 // panorama.js
 /* One continuous 4875 × 820 world. Camera movement and ambient actors have
    separate clocks so the city can keep moving while the panorama is parked. */
@@ -373,13 +384,12 @@ window.createParis = function createParis(stage, onCamera, onExplore=()=>{}) {
   function art(file){return window.weddingAsset(file+".webp");}
   function image(file,priority="auto",src=art(file)) {
     if(imgCache.has(src)) return imgCache.get(src);
-    const promise=new Promise((resolve,reject)=>{
+    const promise=loadUntilReady(()=>new Promise((resolve,reject)=>{
       const img=new Image();
       let settled=false;
-      const timeout=setTimeout(()=>finish(new Error(file+" timed out")),60000);
       function finish(error){
         if(settled) return;
-        settled=true;clearTimeout(timeout);
+        settled=true;
         if(error) reject(error); else resolve(img);
       }
       img.alt=""; img.decoding="async"; img.fetchPriority=priority;
@@ -389,9 +399,8 @@ window.createParis = function createParis(stage, onCamera, onExplore=()=>{}) {
       };
       img.onerror=()=>finish(new Error(file+" is unavailable"));
       img.src=src;
-    });
+    }));
     imgCache.set(src,promise);
-    promise.catch(()=>imgCache.delete(src));
     return promise;
   }
   function element(tag,cls) {
@@ -1068,16 +1077,14 @@ window.drawParisQR = function (text, label) {
   const audio=config.music?new Audio():null;
   let musicBlobUrl="",musicTask=null;
   function loadMusic(){
-    if(!musicTask)musicTask=preloadMusic().catch(error=>{musicTask=null;throw error;});
+    if(!musicTask)musicTask=loadUntilReady(preloadMusic);
     return musicTask;
   }
   async function preloadMusic(){
     if(!audio||musicBlobUrl)return;
-    const controller=new AbortController();
-    const timeout=setTimeout(()=>controller.abort(),90000);
     let url="";
     try{
-      const reply=await fetch(window.weddingAsset(config.music),{signal:controller.signal});
+      const reply=await fetch(window.weddingAsset(config.music));
       if(!reply.ok)throw Error("Music download failed");
       const blob=await reply.blob();
       if(!blob.size)throw Error("Music file is empty");
@@ -1086,19 +1093,15 @@ window.drawParisQR = function (text, label) {
         function clear(){
           audio.removeEventListener("canplay",ready);
           audio.removeEventListener("error",failed);
-          controller.signal.removeEventListener("abort",failed);
         }
         function ready(){clear();resolve();}
         function failed(){clear();reject(Error("Music could not be decoded"));}
-        if(controller.signal.aborted){failed();return;}
         audio.addEventListener("canplay",ready);
         audio.addEventListener("error",failed);
-        controller.signal.addEventListener("abort",failed);
         audio.src=url;audio.load();
       });
       musicBlobUrl=url;
     }catch(error){if(url)URL.revokeObjectURL(url);throw error;}
-    finally{clearTimeout(timeout);}
   }
   async function load(){
     if(loading)return;
@@ -1110,14 +1113,14 @@ window.drawParisQR = function (text, label) {
     if(audio)tasks.push(loadMusic());
     const progress=by("asset-progress");progress.max=tasks.length;progress.value=0;
     let loaded=0;
-    function update(){progress.value=loaded;by("loading").textContent="Loading invitation… "+Math.floor(100*loaded/tasks.length)+"%";}
+    function update(){progress.value=loaded;by("loading").textContent="Loading invitation… "+Math.min(99,Math.floor(100*loaded/tasks.length))+"%";}
     update();
     try{
-      const results=await Promise.allSettled(tasks.map(task=>task.then(()=>{loaded++;update();})));
-      if(results.some(result=>result.status==="rejected"))throw Error("One or more assets failed to load");
-      await camera.prepare(mode,stops[0].x);
+      await Promise.all(tasks.map(task=>task.then(()=>{loaded++;update();})));
+      await loadUntilReady(()=>camera.prepare(mode,stops[0].x));
+      progress.value=progress.max;
       modeButton(mode);by("open").disabled=false;by("open").hidden=false;by("loading").textContent="Ready to open";
-    }catch{by("retry").hidden=false;by("loading").textContent="Some files could not load. Please retry.";}
+    }
     finally{loading=false;}
   }
   function open(fallback=false){
