@@ -254,7 +254,7 @@ window.wedding = {
   assetBase: "https://raw.githubusercontent.com/cardiastudios/Wed/main/public/media/living-paris/",
   // GitHub alternative: "https://raw.githubusercontent.com/cardiastudios/Wed/main/public/media/living-paris/",
   brand: "Cardia Studios",
-  title: "A Wedding in Paris",
+  title: "",
   bride: "Camille",
   groom: "Gabriel",
   families: ["The Laurent family", "The Moreau family"],
@@ -342,7 +342,7 @@ window.createParis = function createParis(stage, onCamera, onExplore=()=>{}) {
   const modes=["day","night"], roots={}, layers={};
   const imgCache=new Map(), installed=new Set();
   let mode="day", offset=0,target=0,scale=1,span=390,opened=false,drag=null,arrival=390;
-  let camFrame=0,camClock=0,ambientFrame=0,oldTime=0,lifeTime=0,lastAmbient=0,flight=0;
+  let camFrame=0,lastCameraTime=0,ambientFrame=0,oldTime=0,lifeTime=0,lastAmbient=0,flight=0;
   let switching=false, preloadTimer=0, sparkTimer=0;
   const actors=[];
   const visibility=typeof IntersectionObserver==="function"?new IntersectionObserver(entries=>{
@@ -350,7 +350,7 @@ window.createParis = function createParis(stage, onCamera, onExplore=()=>{}) {
   },{root:view,rootMargin:"50px"}):null;
   const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
   const by=(id)=>stage.querySelector("#"+id);
-  const parallax={far:.955,city:1,water:.995,promenade:1,life:1,foreground:1.018,light:1,markers:1};
+  const farLayer=by("far"), foregroundLayer=by("foreground");
   const limit=()=>Math.max(0,W-span);
   function art(file){return window.weddingAsset(file+".webp");}
   function image(file,priority="auto",src=art(file)) {
@@ -461,65 +461,63 @@ window.createParis = function createParis(stage, onCamera, onExplore=()=>{}) {
       essential(mode==="day"?"night":"day","low").catch(()=>{});
     },1300);
   }
-  let lastTileKey="";
+  let lastTileKey="",afterEiffel=false;
   function paint(){
-    // Wait for the tower and the opening scene to clear the left edge.
-    stage.classList.toggle("past-eiffel",offset>=550);
-    for(const [id,factor] of Object.entries(parallax))
-      by(id).style.transform="translate3d("+(-offset*factor)+"px,0,0)";
-    by("sky").style.setProperty("--sky-shift",(-19*offset/Math.max(1,limit()))+"px");
+    const past=offset>=550;
+    if(past!==afterEiffel){afterEiffel=past;stage.classList.toggle("past-eiffel",past);}
+    // Move the full scene as one layer. Only the distant and foreground layers need independent parallax.
+    scene.style.transform="scale("+scale+") translate3d("+(-offset)+"px,0,0)";
+    farLayer.style.transform="translate3d("+(offset*.045)+"px,0,0)";
+    foregroundLayer.style.transform="translate3d("+(-offset*.018)+"px,0,0)";
+    onCamera({center:offset+span/2});
+    if(reduced.matches&&opened)drawActors();
+  }
+  function updateVisibleTiles(){
     const key=tileIndices().join(",");
     if(key!==lastTileKey){lastTileKey=key;queueArt();}
-    onCamera({center:offset+span/2, progress:offset/Math.max(1,limit())});
-    if(reduced.matches&&opened)drawActors();
   }
   function resize(){
     const center=opened?offset+span/2:arrival;
     scale=stage.clientHeight/H||1;span=stage.clientWidth/scale;
-    scene.style.transform="scale("+scale+")";
     offset=target=clamp(center-span/2,0,limit());
-    paint();
+    paint();updateVisibleTiles();
   }
   function step(now){
     camFrame=0;
-    const seconds=camClock?Math.min(.14,(now-camClock)/1000):1/60;
-    camClock=now;
+    // Strasbourg's 10% easing per 60 Hz frame, with the same timing on slower screens.
+    const frames=lastCameraTime?Math.min(9,(now-lastCameraTime)/(1000/60)):1;
+    lastCameraTime=now;
     const delta=target-offset;
-    offset=Math.abs(delta)<.18||reduced.matches?target:offset+delta*(1-Math.exp(-seconds*12));
-    if(Math.abs(offset-target)<=.18)offset=target;
+    offset=clamp(Math.abs(delta*scale)<.4?target:offset+delta*(1-Math.pow(.9,frames)),0,limit());
     paint();
     if(offset!==target&&!document.hidden)camFrame=requestAnimationFrame(step);
-    else camClock=0;
+    else {lastCameraTime=0;updateVisibleTiles();}
   }
   function aim(x,instant=false){
     target=clamp(x,0,limit());
-    if(instant||reduced.matches){offset=target;paint();return;}
+    if(instant||reduced.matches){offset=target;paint();updateVisibleTiles();return;}
     if(!camFrame&&!document.hidden)camFrame=requestAnimationFrame(step);
   }
   function to(x,instant=false){aim(x-span/2,instant);}
   function pointer(e){
     if(!drag||drag.id!==e.pointerId)return;
-    const t=performance.now(),delta=e.clientX-drag.x;
-    if(!drag.active&&Math.abs(e.clientX-drag.start)<4)return;
-    if(!drag.active)onExplore();
-    drag.active=true;
-    if(!view.hasPointerCapture(e.pointerId))view.setPointerCapture(e.pointerId);
-    view.classList.add("dragging");
-    drag.speed=.4*drag.speed+.6*delta/Math.max(9,t-drag.t);
-    const next=offset-delta/scale;
-    drag.x=e.clientX;drag.t=t;
-    aim(next,true);
+    const movement=drag.start-e.clientX;
+    if(!drag.active){
+      if(Math.abs(movement)<4)return;
+      onExplore();drag.active=true;
+      if(!view.hasPointerCapture(e.pointerId))view.setPointerCapture(e.pointerId);
+      view.classList.add("dragging");
+    }
+    // Same drag-base calculation and gains as Strasbourg. Convert screen pixels to world units.
+    aim(drag.base+movement*drag.gain/scale);
   }
   view.addEventListener("pointerdown",e=>{
     if(!opened||e.button!==0||!e.isPrimary||e.target.closest("a"))return;
-    cancelAnimationFrame(camFrame);camFrame=camClock=0;target=offset;
-    drag={id:e.pointerId,x:e.clientX,start:e.clientX,t:performance.now(),speed:0,active:false};
+    drag={id:e.pointerId,start:e.clientX,base:target,gain:e.pointerType==="touch"?1.4:1.5,active:false};
   });
   view.addEventListener("pointermove",pointer);
   function end(e){
     if(!drag||drag.id!==e.pointerId)return;
-    const impulse=performance.now()-drag.t<90?clamp(drag.speed*133/scale,-480,480):0;
-    if(drag.active&&e.type==="pointerup")aim(offset-impulse);
     drag=null;view.classList.remove("dragging");
   }
   for(const type of ["pointerup","pointercancel","pointerleave","lostpointercapture"])
@@ -528,7 +526,7 @@ window.createParis = function createParis(stage, onCamera, onExplore=()=>{}) {
     if(!opened)return;
     const delta=(Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY)*(e.deltaMode===1?16:1);
     if(!delta)return;
-    e.preventDefault();onExplore();aim(target+delta/scale);
+    e.preventDefault();onExplore();aim(target+delta*1.8/scale);
   },{passive:false});
   view.addEventListener("keydown",e=>{
     if(!opened||e.target!==view)return;
@@ -614,7 +612,7 @@ window.createParis = function createParis(stage, onCamera, onExplore=()=>{}) {
     oldTime=now;
     drawActors();
     if(!reduced.matches)ambientFrame=requestAnimationFrame(t=>{
-      if(t-lastAmbient>=32){lastAmbient=t;ambient(t);}
+      if(t-lastAmbient>=(drag?.active?65:32)){lastAmbient=t;ambient(t);}
       else ambientFrame=requestAnimationFrame(ambient);
     });
   }
@@ -641,7 +639,7 @@ window.createParis = function createParis(stage, onCamera, onExplore=()=>{}) {
   reduced.addEventListener?.("change",resetAmbient);
   document.addEventListener("visibilitychange",()=>{
     stage.classList.toggle("page-hidden",document.hidden);
-    if(document.hidden){cancelAnimationFrame(camFrame);camFrame=0;clearTimeout(preloadTimer);}
+    if(document.hidden){cancelAnimationFrame(camFrame);camFrame=lastCameraTime=0;clearTimeout(preloadTimer);}
     else {if(offset!==target)aim(target);queueArt();}
     resetAmbient();
   });
@@ -811,11 +809,13 @@ window.drawParisQR = function (text, label) {
   }
   const p=text=>node("p",text);
   const camera=window.createParis(stage,({center})=>{
-    cameraStop=stops.reduce((best,s,i)=>Math.abs(s.x-center)<Math.abs(stops[best].x-center)?i:best,0);
+    const nearest=Math.max(0,Math.min(stops.length-1,Math.round((center-layout.firstX)/layout.spacing)));
+    if(nearest===cameraStop)return;
+    cameraStop=nearest;
     by("hero").hidden=cameraStop!==0||activePanel!==null;
     if(activePanel===null)updateNav(cameraStop);
   },()=>{
-    if(activePanel!==null){panel.hidden=true;activePanel=null;updateNav(cameraStop);}
+    if(activePanel!==null){panel.hidden=true;activePanel=null;updateNav(cameraStop);by("hero").hidden=cameraStop!==0;}
   });
   function updateNav(index){
     menuItems.forEach((item,i)=>{
@@ -999,7 +999,11 @@ window.drawParisQR = function (text, label) {
     button.setAttribute("aria-pressed",String(mode==="night"));
   }
   const audio=config.music?new Audio():null;
-  let musicBlobUrl="";
+  let musicBlobUrl="",musicTask=null;
+  function loadMusic(){
+    if(!musicTask)musicTask=preloadMusic().catch(error=>{musicTask=null;throw error;});
+    return musicTask;
+  }
   async function preloadMusic(){
     if(!audio||musicBlobUrl)return;
     const controller=new AbortController();
@@ -1036,7 +1040,7 @@ window.drawParisQR = function (text, label) {
     const albumFiles=(config.album.photos||[]).map(photo=>photo.src).filter(Boolean);
     if(config.album.qr)albumFiles.push(config.album.qr);
     const tasks=camera.preloadImages(albumFiles);
-    if(audio)tasks.push(preloadMusic());
+    if(audio)tasks.push(loadMusic());
     const progress=by("asset-progress");progress.max=tasks.length;progress.value=0;
     let loaded=0;
     function update(){progress.value=loaded;by("loading").textContent="Loading invitation… "+Math.floor(100*loaded/tasks.length)+"%";}
@@ -1056,6 +1060,9 @@ window.drawParisQR = function (text, label) {
     by("menu-button").hidden=!fallback;
     if(!fallback){
       camera.open();camera.focus();
+      if(audio && musicBlobUrl)audio.play().catch(()=>{
+        by("notice").textContent="Tap the music button to play.";
+      });
       const deepLink=stops.findIndex(stop=>stop.id===query.get("stop"));
       if(deepLink>=0)select(deepLink,by("markers").children[deepLink]);
     }
@@ -1111,7 +1118,12 @@ window.drawParisQR = function (text, label) {
     audio.addEventListener("playing",sound);audio.addEventListener("pause",sound);
     button.addEventListener("click",()=>{
       if(!audio.paused){audio.pause();return;}
-      if(!musicBlobUrl)return;
+      if(!musicBlobUrl){
+        by("notice").textContent="Loading music…";
+        loadMusic().then(()=>{by("notice").textContent="Music is ready. Tap to play.";},()=>{by("notice").textContent="Music could not load. Tap to retry.";});
+        return;
+      }
+      by("notice").textContent="";
       audio.play().catch(()=>{by("notice").textContent=ui.musicOff;});
     });
   }
