@@ -213,7 +213,7 @@ form .glass { justify-self:start; }
 @media (prefers-reduced-motion:reduce) { .sky-stars { transition:none; } .night .sky-stars i { opacity:.55; } }
 
 #view { filter:grayscale(1); }
-.prank-tank { position:absolute; left:0; bottom:21.5%; z-index:2; width:clamp(145px,38%,230px); pointer-events:none; will-change:transform; }
+.prank-tank { position:absolute; left:0; bottom:21.5%; z-index:2; width:clamp(245px,58%,430px); pointer-events:none; will-change:transform; }
 .prank-tank img { display:block; width:100%; filter:drop-shadow(0 3px 2px #0008); }
 .prank-tank span { position:absolute; left:50%; top:-14%; transform:translateX(-50%); padding:1px 6px; background:#151515de; border:1px solid #eee6; color:white; border-radius:12px; font-size:10px; font-weight:700; letter-spacing:.06em; white-space:nowrap; }
 .prank-banner { position:absolute; height:52px; width:33px; background:#444; border:1px solid #aaa; box-shadow:2px 3px 4px #0006; transform:translateX(-50%); display:grid; place-items:center; }
@@ -277,6 +277,7 @@ form .glass { justify-self:start; }
     <p id="notice" class="notice" role="status"></p>
     <noscript><p class="noscript">Enable JavaScript to open this invitation.</p></noscript>
   </main>
+  <audio id="bgMusic" preload="auto" loop hidden></audio>
   <script>
 /* CUSTOMER SETTINGS — edit this block for each invitation. */
 // Copy this file for each client. Edit the wedding details below, keeping stop IDs and coordinates.
@@ -324,7 +325,7 @@ window.wedding = {
   gifts: { message: "Your presence in Paris is the loveliest gift. If you’d like to send a wish, we’d love to hear from you.", registry: "" },
   contact: { label: "WhatsApp the couple", url: "" },
   farewell: "Until we meet under the Paris sky, with all our love.",
-  music:  "assets/Erika.mp3", // Opt-in only. Set to empty to hide.
+  music:  "https://www.cardiastudios.com/media/living-paris/Hanna3.mp3", // Direct audio URL. Set to empty to hide the music control.
   ui: {
     details:"Details", rsvp:"RSVP", open:"Open invitation", retry:"Retry", skip:"Open wedding details",
     loading:"Loading the first view of Paris…", failed:"The first view could not load. Retry or open the wedding details.",
@@ -1096,35 +1097,8 @@ window.drawParisQR = function (text, label) {
     button.title=mode==="day"?ui.night:ui.day;
     button.setAttribute("aria-pressed",String(mode==="night"));
   }
-  const audio=config.music?new Audio():null;
-  let musicBlobUrl="",musicTask=null;
-  function loadMusic(){
-    if(!musicTask)musicTask=loadUntilReady(preloadMusic);
-    return musicTask;
-  }
-  async function preloadMusic(){
-    if(!audio||musicBlobUrl)return;
-    let url="";
-    try{
-      const reply=await fetch(window.weddingAsset(config.music));
-      if(!reply.ok)throw Error("Music download failed");
-      const blob=await reply.blob();
-      if(!blob.size)throw Error("Music file is empty");
-      url=URL.createObjectURL(blob);
-      await new Promise((resolve,reject)=>{
-        function clear(){
-          audio.removeEventListener("canplay",ready);
-          audio.removeEventListener("error",failed);
-        }
-        function ready(){clear();resolve();}
-        function failed(){clear();reject(Error("Music could not be decoded"));}
-        audio.addEventListener("canplay",ready);
-        audio.addEventListener("error",failed);
-        audio.src=url;audio.load();
-      });
-      musicBlobUrl=url;
-    }catch(error){if(url)URL.revokeObjectURL(url);throw error;}
-  }
+  const audio=config.music?document.getElementById("bgMusic"):null;
+  if(audio)audio.src=window.weddingAsset(config.music);
   async function load(){
     if(loading)return;
     loading=true;by("retry").hidden=true;by("open").disabled=true;by("open").hidden=true;
@@ -1132,7 +1106,7 @@ window.drawParisQR = function (text, label) {
     const albumFiles=(config.album.photos||[]).map(photo=>photo.src).filter(Boolean);
     if(config.album.qr)albumFiles.push(config.album.qr);
     const tasks=camera.preloadImages(albumFiles);
-    if(audio)tasks.push(loadMusic());
+    // Audio buffers independently, as in Strasbourg.
     const progress=by("asset-progress");progress.max=tasks.length;progress.value=0;
     let loaded=0;
     function update(){progress.value=loaded;by("loading").textContent="Loading invitation… "+Math.min(99,Math.floor(100*loaded/tasks.length))+"%";}
@@ -1152,7 +1126,7 @@ window.drawParisQR = function (text, label) {
     by("menu-button").hidden=!fallback;
     if(!fallback){
       camera.open();camera.focus();
-      if(audio && musicBlobUrl)audio.play().catch(()=>{
+      if(audio)audio.play().catch(()=>{
         by("notice").textContent="Tap the music button to play.";
       });
       const deepLink=stops.findIndex(stop=>stop.id===query.get("stop"));
@@ -1210,11 +1184,6 @@ window.drawParisQR = function (text, label) {
     audio.addEventListener("playing",sound);audio.addEventListener("pause",sound);
     button.addEventListener("click",()=>{
       if(!audio.paused){audio.pause();return;}
-      if(!musicBlobUrl){
-        by("notice").textContent="Loading music…";
-        loadMusic().then(()=>{by("notice").textContent="Music is ready. Tap to play.";},()=>{by("notice").textContent="Music could not load. Tap to retry.";});
-        return;
-      }
       by("notice").textContent="";
       audio.play().catch(()=>{by("notice").textContent=ui.musicOff;});
     });
