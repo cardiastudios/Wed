@@ -200,6 +200,7 @@ form .glass { justify-self:start; }
 .scene .city { z-index:1; }
 .scene .water { z-index:2; }
 .scene .promenade { z-index:3; }
+.scene .street-signs { z-index:3; }
 .scene .life { z-index:4; }
 .scene .foreground { z-index:5; }
 .scene .light { z-index:6; }
@@ -211,6 +212,13 @@ form .glass { justify-self:start; }
 .night .sky-stars i { animation:sky-twinkle var(--star-period) var(--star-delay) ease-in-out infinite; }
 @keyframes sky-twinkle { 0%,100% { opacity:.18; transform:scale(.78); } 52% { opacity:.95; transform:scale(1.18); } }
 @media (prefers-reduced-motion:reduce) { .sky-stars { transition:none; } .night .sky-stars i { opacity:.55; } }
+
+/* Street sign position in panorama pixels. */
+.baguette-sign { position:absolute; left:640px; bottom:199px; width:116px; padding-bottom:21px; transform:translateX(-50%) rotate(-2deg); color:#fff0cf; pointer-events:none; }
+.baguette-sign::before { content:""; position:absolute; top:-5px; bottom:0; left:50%; width:5px; border-radius:3px; background:linear-gradient(90deg,#243b36,#768172,#243b36); box-shadow:2px 2px 3px #13191090; }
+.baguette-board { position:relative; margin-bottom:2px; padding:3px 5px; border:1px solid #d6b87c; border-radius:4px; background:#164337; box-shadow:1px 2px 4px #13191090; text-align:center; white-space:nowrap; font:700 12px/1.07 Georgia,serif; }
+.baguette-board small { display:block; margin-top:2px; font:600 8px/1 system-ui,sans-serif; letter-spacing:.04em; }
+.night .baguette-board { background:#17382f; color:#ffe0a5; }
 </style>
 </head>
 <body>
@@ -228,6 +236,13 @@ form .glass { justify-self:start; }
         <div id="life" class="plane life" aria-hidden="true"></div>
         <div id="foreground" class="plane foreground" aria-hidden="true"></div>
         <div id="light" class="plane light" aria-hidden="true"></div>
+        <div class="plane street-signs">
+          <aside class="baguette-sign" aria-label="Paris directions in baguettes">
+            <div class="baguette-board"><span>← Tour Eiffel</span><small>12 baguettes</small></div>
+            <div class="baguette-board"><span>Le Louvre →</span><small>30 baguettes</small></div>
+            <div class="baguette-board"><span>Notre-Dame →</span><small>50 baguettes</small></div>
+          </aside>
+        </div>
         <div id="markers" class="plane markers"></div>
       </div>
       <div class="vignette" aria-hidden="true"></div>
@@ -310,7 +325,7 @@ window.wedding = {
   gifts: { message: "Your presence in Paris is the loveliest gift. If you’d like to send a wish, we’d love to hear from you.", registry: "" },
   contact: { label: "WhatsApp the couple", url: "" },
   farewell: "Until we meet under the Paris sky, with all our love.",
-  music: "assets/paris-waltz.wav", // Opt-in only. Set to empty to hide.
+ music: "assets/paris-waltz.wav", // Opt-in only. Set to empty to hide.// Opt-in only. Set to empty to hide.
   ui: {
     details:"Details", rsvp:"RSVP", open:"Open invitation", retry:"Retry", skip:"Open wedding details",
     loading:"Loading the first view of Paris…", failed:"The first view could not load. Retry or open the wedding details.",
