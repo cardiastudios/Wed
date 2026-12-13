@@ -1,0 +1,1197 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#282a39">
+  <meta name="robots" content="noindex">
+  <title>A Wedding in Paris</title>
+  <style>
+:root {
+  color-scheme:dark;
+  --paper:#f9edda; --ink:#36251f; --gold:#f2c88a;
+  --serif:Baskerville,"Palatino Linotype",Georgia,serif;
+  --edge:clamp(12px,4vw,22px);
+}
+* { box-sizing:border-box; }
+body { margin:0; min-height:100vh; min-height:100svh; display:grid; place-items:center; overflow:hidden; background:radial-gradient(ellipse at 50% 28%,#68524e,#251f29 62%,#161921); color:var(--paper); font:14px/1.5 system-ui,sans-serif; }
+button,input,select,textarea { font:inherit; }
+button { cursor:pointer; -webkit-tap-highlight-color:transparent; }
+button:disabled { cursor:default; opacity:.5; }
+[hidden] { display:none!important; }
+:focus-visible { outline:2px solid #ecab61; outline-offset:3px; }
+.stage {
+  isolation:isolate; position:relative; overflow:hidden; width:100%; height:100vh; height:100dvh;
+  background:#b29b8f;
+}
+@media (min-width:680px) {
+  .stage { width:min(520px,calc((100vh - 44px) * .64)); width:min(520px,calc((100dvh - 44px) * .64)); min-width:325px; height:calc(100vh - 44px); height:calc(100dvh - 44px); max-height:930px; border-radius:14px; box-shadow:0 20px 90px #110c14b3; border:1px solid #d7b29a4a; }
+}
+.view,.sky,.vignette { position:absolute; inset:0; overflow:hidden; }
+.view { touch-action:none; cursor:grab; }
+.view.dragging { cursor:grabbing; }
+.scene { position:absolute; inset:0 auto auto 0; transform-origin:0 0; width:var(--world-width); height:820px; }
+.plane { position:absolute; top:0; left:0; width:var(--world-width); height:820px; pointer-events:none; }
+.sky { background:linear-gradient(#8eacbf,#f4cca9 67%,#6d777b); }
+.sky img { position:absolute; inset:-2% -10%; width:120%; height:100%; object-fit:cover; transform:translateX(var(--sky-shift,0px)); }
+.cloud { position:absolute; inset:0; pointer-events:none; background:radial-gradient(ellipse at 42% 25%,#fff4de39,transparent 32%),radial-gradient(ellipse at 85% 15%,#f9ebdb26,transparent 25%); animation:cloud 24s ease-in-out infinite alternate; }
+@keyframes cloud { to { transform:translateX(4%); } }
+.layer,.tone,.piece { position:absolute; pointer-events:none; }
+.layer { left:0; right:0; height:100%; }
+.tone { inset:0; opacity:0; transition:opacity .95s ease; }
+.tone.current { opacity:1; }
+.plate { position:absolute; left:0; top:0; width:var(--world-width); height:820px; }
+.city-tile { position:absolute; top:0; height:820px; }
+.vignette { pointer-events:none; background:linear-gradient(180deg,#251f2e72,transparent 21%,transparent 68%,#1d25246b 86%,#15171adb),linear-gradient(90deg,#251f2b20,transparent 11%,transparent 87%,#251f2b25); }
+.masthead { position:absolute; z-index:5; top:max(12px,env(safe-area-inset-top)); left:var(--edge); right:var(--edge); display:flex; align-items:center; justify-content:space-between; gap:7px; }
+.identity { display:flex; align-items:center; gap:8px; text-shadow:0 2px 7px #29212c; font:16px var(--serif); }
+.seal { display:inline-grid; place-items:center; width:29px; height:29px; flex-shrink:0; border:1px solid #fff0d1a8; border-radius:50%; color:#ffe5b4; font:italic 18px var(--serif); }
+.tools,.actions { display:flex; align-items:center; gap:5px; }
+.glass { color:var(--paper); background:#272430e5; border:1px solid #f1d7b564; border-radius:30px; min-height:44px; padding:0 11px; font-size:12px; font-weight:620; }
+.glass:hover { background:#4d3741; }
+.theme,#music,.square { min-width:43px; font-size:17px; padding:0; }
+.primary { display:inline-flex; justify-content:space-between; align-items:center; gap:12px; background:#f3d6a7; color:#352620; border-color:#f8e5c6; padding:0 13px; }
+.primary:hover { background:#ffe5ba; }
+.location { z-index:3; min-height:30px; padding:2px 8px; background:#35303cbf; border:1px solid #ffeaca6b; border-radius:20px; position:absolute; top:max(63px,calc(env(safe-area-inset-top) + 54px)); left:var(--edge); color:#fff0d6; text-shadow:0 2px 6px #211e24; font-size:10px; text-transform:uppercase; letter-spacing:.14em; }
+.hero { position:absolute; pointer-events:none; left:20px; right:20px; top:13%; text-align:center; color:#2b292f; transition:opacity .35s; text-shadow:0 1px 9px #faeddbb0; }
+.night .hero { color:#ffebcc; text-shadow:0 2px 10px #232132; }
+.hero-title { font:400 clamp(36px,8vw,57px)/.96 var(--serif); letter-spacing:-.06em; margin:0; text-wrap:balance; }
+.hero-date { color:inherit; font-size:10px; letter-spacing:.14em; margin:8px 0 0; text-transform:uppercase; }
+.swipe-hint { position:absolute; top:max(101px,calc(env(safe-area-inset-top) + 92px)); left:var(--edge); color:#fff1d7; font-size:11px; text-shadow:0 1px 4px #1b1520,0 0 9px #1b1520; margin:0; pointer-events:none; }
+.menu,.panel {
+  color:var(--ink); color-scheme:light; background:#fbefdef7; box-shadow:0 12px 38px #20192058;
+  border:1px solid #fff1d4; border-radius:9px; overflow:auto; overscroll-behavior:contain; touch-action:pan-y;
+}
+.menu { position:absolute; z-index:7; top:max(60px,calc(env(safe-area-inset-top) + 53px)); right:var(--edge); width:min(283px,calc(100% - 2 * var(--edge))); max-height:68vh; max-height:68dvh; padding:6px; }
+.menu button { display:block; background:transparent; border:0; width:100%; min-height:43px; text-align:start; padding:6px 11px; color:#59372e; }
+.menu button:hover,.menu button[aria-current="step"] { background:#e7cdb3; border-radius:5px; }
+.panel { position:absolute; z-index:4; left:var(--edge); bottom:calc(max(11px,env(safe-area-inset-bottom)) + 12px); width:min(337px,calc(100% - 2 * var(--edge))); max-height:47vh; max-height:47dvh; padding:12px 34px 11px 14px; }
+.close { position:absolute; top:1px; right:1px; width:39px; height:44px; background:none; border:0; color:#694437; font-size:23px; }
+.info-title { margin:0 0 6px; font:400 clamp(25px,6vw,36px)/1.03 var(--serif); color:#51342d; }
+.kicker { text-transform:uppercase; font-size:9px; letter-spacing:.13em; color:#805840; margin:0 0 5px; font-weight:700; }
+.panel p { margin:0 0 5px; }
+.panel p,.panel address { font-size:13px; }
+.panel address { font-style:normal; }
+.panel a { display:inline-block; padding:8px 0; min-height:42px; color:#6c3e3d; text-underline-offset:3px; }
+.venue { font:21px/1.2 var(--serif)!important; }
+.gallery { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:4px; margin-top:8px; }
+.gallery img { width:100%; aspect-ratio:4/5; object-fit:cover; border-radius:4px; }
+.qr { display:block; width:147px; max-width:100%; height:auto; image-rendering:pixelated; }
+.schedule { margin:0; padding:0; list-style:none; }
+.schedule li { display:flex; gap:10px; padding:5px 0; border-bottom:1px solid #99755d37; }
+form { display:grid; gap:7px; }
+fieldset { min-width:0; border:1px solid #c5aa93; padding:5px 7px; margin:0; }
+legend { padding:0 3px; font-size:11px; }
+label { display:grid; font-size:11px; gap:2px; margin-bottom:4px; }
+input,select,textarea { width:100%; border:1px solid #ad8a7b; background:#fffbf1; color:var(--ink); border-radius:3px; padding:7px; min-height:41px; font-size:16px; }
+form .glass { justify-self:start; }
+.form-status { color:#6f433e; font-size:12px!important; }
+.gate { position:absolute; z-index:12; inset:0; display:grid; place-items:center; padding:22px; background:linear-gradient(#201c29ce,#30222ee9); }
+.gate-card { border:1px solid #e4bf9169; padding:28px 20px 20px; text-align:center; width:min(100%,340px); background:linear-gradient(138deg,#4a3339eb,#26202eea); box-shadow:0 13px 45px #20152280; }
+.gate-brand { color:#f4d7a9; letter-spacing:.16em; text-transform:uppercase; font-size:10px; margin:8px 0 20px; }
+.gate h1 { font:400 clamp(38px,9vw,57px)/.92 var(--serif); letter-spacing:-.06em; margin:0 0 12px; text-wrap:balance; }
+.gate-couple { font:20px var(--serif); margin:0 0 20px; }
+.gate #loading { min-height:25px; font-size:11px; color:#e9d9c7; }
+.sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+.noscript { position:absolute; inset:75px 22px auto; z-index:15; }
+.pavement-bed,.water-bed { position:absolute; width:100%; background-repeat:repeat-x; }
+.pavement-bed { height:41px; top:612px; background-size:800px 100%; box-shadow:0 3px 0 #5f534c,0 6px 6px #231c28b3; }
+.water-bed { height:140px; top:683px; background-size:1500px 100%; overflow:hidden; }
+.water-bed::before {
+  content:""; position:absolute; inset:-4px -68px -7px; background:inherit;
+  background-size:1500px 100%; animation:current 18s ease-in-out infinite alternate;
+}
+@keyframes current { from { transform:translate3d(-54px,-1px,0) scaleY(1.02); } to { transform:translate3d(54px,2px,0) scaleY(1.08); } }
+.ripples {
+  position:absolute; top:686px; bottom:-10px; left:-48px; right:-48px; pointer-events:none;
+  background:repeating-linear-gradient(178deg,transparent 0 7px,#e8d7ab30 9px,transparent 12px 23px);
+  mask-image:linear-gradient(transparent 0%,black 30%);
+  opacity:.32; animation:ripple 6.2s ease-in-out infinite alternate;
+}
+@keyframes ripple { to { opacity:.51; transform:translate3d(35px,7px,0) scaleY(1.065); } }
+.actor,.vehicle { position:absolute; left:0; top:0; will-change:transform; }
+.actor-face { position:absolute; inset:0; }
+.actor-walk { width:100%; height:100%; background-size:800% 100%; background-repeat:no-repeat; animation:walk var(--pace,.92s) steps(8) infinite; }
+@keyframes walk { from { background-position:0 0; } to { background-position:114.285714% 0; } }
+.actor::before { content:""; position:absolute; bottom:-1px; left:13%; width:74%; height:6px; border-radius:50%; background:#251e2c; filter:blur(2px); opacity:.26; }
+.night .actor-face,.night .vehicle { filter:brightness(.71) saturate(.72) sepia(.06); }
+.sleep .actor-walk,.page-hidden *, .page-hidden *::before { animation-play-state:paused!important; }
+.vegetation { transform-origin:center bottom; animation:sway 6s ease-in-out infinite alternate; }
+@keyframes sway { to { transform:rotate(1.3deg); } }
+.motes { position:absolute; inset:0; pointer-events:none; opacity:0; transition:opacity 1s; }
+.night .motes,.sparking .motes { opacity:1; }
+.river-reflection { left:0; top:684px; width:var(--world-width); height:135px; transform-origin:center top; animation:reflection-flow 5.8s ease-in-out infinite alternate; }
+@keyframes reflection-flow { to { transform:translate3d(11px,4px,0) skewX(-1deg) scaleY(1.06); } }
+.lantern-glow { position:absolute; border-radius:50%; background:radial-gradient(ellipse,#ffc27542 0%,#f4a54324 34%,transparent 71%); animation:twinkle 3.8s ease-in-out infinite alternate; }
+.spark { position:absolute; width:3px; height:3px; border-radius:50%; background:#fff3b8; box-shadow:0 0 7px 2px #fdce70; animation:twinkle 1.5s ease-in-out infinite alternate; }
+@keyframes twinkle { from { opacity:.05; } to { opacity:1; } }
+.bird { position:absolute; font:23px var(--serif); color:#3a303b; opacity:.55; }
+.night .bird { opacity:.20; }
+.marker { position:absolute; z-index:2; pointer-events:auto; display:grid; place-items:center; gap:2px; min-width:112px; max-width:190px; min-height:58px; padding:7px 15px; border-radius:24px; border:2px solid #f8d59b; background:#34232afa; color:#fff0cf; transform:translate(-50%,-50%); box-shadow:0 4px 20px #211825b0; touch-action:none; }
+.marker-name { font:700 15px/1.1 var(--serif); }
+.marker-action { font-size:9px; letter-spacing:.12em; text-transform:uppercase; }
+.marker:hover { background:#604232; }
+@media (prefers-reduced-motion:reduce) { *,*::before { animation:none!important; transition:none!important; } }
+
+.bird::before,.bird::after { content:""; position:absolute; top:6px; width:8px; height:4px; border-top:1px solid #392f3a; border-radius:70% 80% 20% 0; animation:wing .72s ease-in-out infinite alternate; }
+.bird::before { left:1px; transform-origin:right center; }
+.bird::after { left:9px; transform-origin:left center; scale:-1 1; }
+@keyframes wing { from { rotate:-14deg; } to { rotate:25deg; } }
+
+.sky .tone[data-mode="night"] img { filter:brightness(.73) saturate(.77); }
+.actor-face,.vehicle { transition:filter .85s ease; }
+.fountain { position:absolute; left:2087px; top:552px; width:19px; height:36px; opacity:.52; background:radial-gradient(ellipse at 50% 100%,#dfe9ed75,transparent 56%); }
+.fountain::before,.fountain::after { content:""; position:absolute; left:50%; bottom:4px; width:1px; height:24px; background:#f7f5e3b0; transform-origin:center bottom; animation:waterjet 1.3s ease-in-out infinite alternate; }
+.fountain::after { transform:rotate(12deg); animation-delay:-.65s; }
+@keyframes waterjet { from { scale:1 .65; opacity:.40; } to { scale:1 1; opacity:.90; } }
+.info-title:focus { outline:none; }
+
+.ambient-off,.ambient-off::before,.ambient-off::after { animation-play-state:paused!important; }
+
+.notice { position:absolute; z-index:9; top:max(66px,calc(env(safe-area-inset-top) + 58px)); right:var(--edge); max-width:min(240px,80%); margin:0; padding:6px 11px; border-radius:5px; color:var(--paper); background:#372b39f2; font-size:11px; }
+.notice:empty { display:none; }
+/* The bank masks the upper water edge. The bridge is a continuous foreground span. */
+.quay-wall,.viaduct { position:absolute; background-repeat:repeat-x; }
+.quay-wall { inset:651px 0 auto; height:34px; background-size:800px 34px; box-shadow:0 4px 6px #141a2266; }
+.viaduct { left:-95px; right:-95px; top:692px; height:128px; background-size:185px 128px; }
+
+.masthead { justify-content:flex-end; }
+.swipe-hint { top:auto; bottom:max(12px,env(safe-area-inset-bottom)); left:50%; transform:translateX(-50%); z-index:3; width:max-content; max-width:calc(100% - 20px); text-align:center; padding:8px 15px; background:#fff2dcee; border:1px solid #e9c693; border-radius:24px; color:#4a3027; text-shadow:none; font-size:11px; font-weight:700; letter-spacing:.04em; }
+.panel { bottom:calc(max(12px,env(safe-area-inset-bottom)) + 39px); padding:21px 35px 19px 20px; border-radius:15px; border:1px solid #f2d59c; background:linear-gradient(140deg,#fff7e9,#f4e5d0); box-shadow:0 10px 27px #1b12154d,inset 0 0 0 4px #fff9eb; }
+.panel .info-title { font:italic 400 clamp(30px,7vw,41px)/1.06 "Baskerville","Palatino Linotype",Georgia,serif; color:#543036; margin:0 0 12px; }
+.kicker { font-size:10px!important; letter-spacing:.16em; color:#805a45; }
+.panel p:not(.kicker):not(.form-status),.panel address { font-family:"Palatino Linotype",Georgia,serif; font-size:15px; line-height:1.5; }
+.rsvp-greeting { font:italic 23px/1.1 var(--serif); margin:.25em 0 .45em; }
+.rsvp-dots { color:#986a51; letter-spacing:.28em; }
+.rsvp-guest-list { display:grid; gap:8px; max-height:23vh; overflow:auto; overscroll-behavior:contain; margin-bottom:10px; }
+.rsvp-attendance,.rsvp-attendance label,.rsvp-buttons { display:flex; align-items:center; gap:9px; }
+.rsvp-attendance { font-size:12px; margin-top:5px; flex-wrap:wrap; }
+.rsvp-attendance label { margin:0; gap:4px; }
+.rsvp-attendance input { width:15px; min-height:15px; }
+.rsvp-buttons { margin-top:8px; }
+.actor-walk.walk-man { animation-name:walk-man-stable; animation-timing-function:steps(1,end); }
+.actor-walk.walk-woman { animation-name:walk-woman-stable; animation-timing-function:steps(1,end); }
+@keyframes walk-man-stable {
+  0% { background-position:14.285714% 0; } 20% { background-position:28.571429% 0; }
+  40% { background-position:42.857143% 0; } 60% { background-position:71.428571% 0; }
+  80%,100% { background-position:85.714286% 0; }
+}
+@keyframes walk-woman-stable {
+  0% { background-position:14.285714% 0; } 16.6667% { background-position:28.571429% 0; }
+  33.3333% { background-position:42.857143% 0; } 50% { background-position:71.428571% 0; }
+  66.6667% { background-position:85.714286% 0; } 83.3333%,100% { background-position:100% 0; }
+}
+
+.actor-walk.walk-man,.actor-walk.walk-woman { background-position:14.285714% 0; }
+  
+#theme svg { width:22px; height:22px; display:block; margin:auto; pointer-events:none; }
+#theme .sun-icon,.night #theme .moon-icon { display:none; }
+.night #theme .sun-icon { display:block; }
+.swipe-hint { display:flex; align-items:center; justify-content:center; gap:12px; }
+.swipe-hint [aria-hidden] { font-size:16px; line-height:1; }
+.sky-moon { position:absolute; z-index:1; top:17%; right:19%; width:clamp(23px,7%,35px); aspect-ratio:1; border-radius:50%; opacity:0; pointer-events:none; background:radial-gradient(circle at 34% 64%,#dfd2bc 0,transparent 23%),radial-gradient(circle at 67% 31%,#e8dcc9 0,transparent 24%),#fff3d8; box-shadow:0 0 8px #fff2d6a6,0 0 31px #f6e5cc57; transition:opacity .7s; }
+.stage.night.past-eiffel .sky-moon { opacity:.91; }
+.stage:not(.past-eiffel) .sky-moon { transition:none; }
+@media (prefers-reduced-motion:reduce) { .sky-moon { transition:none; } }
+.asset-progress { display:block; width:min(100%,235px); height:8px; margin:13px auto 0; accent-color:#e5bc83; }
+  
+/* Keep tile z-order inside its plane so it cannot cover the pedestrian lane. */
+.scene .far { z-index:0; }
+.scene .city { z-index:1; }
+.scene .water { z-index:2; }
+.scene .promenade { z-index:3; }
+.scene .life { z-index:4; }
+.scene .foreground { z-index:5; }
+.scene .light { z-index:6; }
+.scene .markers { z-index:7; }
+
+.sky-stars { position:absolute; inset:0; pointer-events:none; opacity:0; transition:opacity .7s; }
+.night .sky-stars { opacity:.85; }
+.sky-stars i { position:absolute; width:var(--star-size); height:var(--star-size); border-radius:50%; background:#ffefd0; box-shadow:0 0 5px #fff0cf88; opacity:.25; }
+.night .sky-stars i { animation:sky-twinkle var(--star-period) var(--star-delay) ease-in-out infinite; }
+@keyframes sky-twinkle { 0%,100% { opacity:.18; transform:scale(.78); } 52% { opacity:.95; transform:scale(1.18); } }
+@media (prefers-reduced-motion:reduce) { .sky-stars { transition:none; } .night .sky-stars i { opacity:.55; } }
+
+#view { filter:grayscale(1); }
+.prank-tank { position:absolute; left:0; bottom:21.5%; z-index:2; width:clamp(245px,58%,430px); pointer-events:none; will-change:transform; }
+.prank-tank img { display:block; width:100%; filter:drop-shadow(0 3px 2px #0008); }
+.prank-tank span { position:absolute; left:50%; top:-14%; transform:translateX(-50%); padding:1px 6px; background:#151515de; border:1px solid #eee6; color:white; border-radius:12px; font-size:10px; font-weight:700; letter-spacing:.06em; white-space:nowrap; }
+.prank-banner { position:absolute; height:52px; width:33px; background:#444; border:1px solid #aaa; box-shadow:2px 3px 4px #0006; transform:translateX(-50%); display:grid; place-items:center; }
+.prank-banner-symbol { display:grid; place-items:center; width:23px; height:23px; border-radius:50%; background:#eee; color:#141414; font:bold 20px/1 "Segoe UI Symbol",Arial,sans-serif; }
+.prank-banner-symbol b { transform:rotate(45deg); }
+</style>
+</head>
+<body>
+  <main id="stage" class="stage" aria-label="Paris wedding invitation">
+    <div id="view" class="view" tabindex="0" aria-describedby="hint">
+      <div id="sky" class="sky" aria-hidden="true"></div>
+      <div class="sky-stars" aria-hidden="true"><i style="left:7%;top:9%;--star-size:3px;--star-period:3.60s;--star-delay:-0.00s"></i><i style="left:13%;top:22%;--star-size:2px;--star-period:4.08s;--star-delay:-0.71s"></i><i style="left:20%;top:5%;--star-size:2px;--star-period:4.56s;--star-delay:-1.42s"></i><i style="left:23%;top:33%;--star-size:2px;--star-period:5.04s;--star-delay:-2.13s"></i><i style="left:30%;top:14%;--star-size:2px;--star-period:5.52s;--star-delay:-2.84s"></i><i style="left:36%;top:24%;--star-size:3px;--star-period:6.00s;--star-delay:-3.55s"></i><i style="left:42%;top:8%;--star-size:2px;--star-period:6.48s;--star-delay:-4.26s"></i><i style="left:49%;top:19%;--star-size:2px;--star-period:3.60s;--star-delay:-4.97s"></i><i style="left:54%;top:30%;--star-size:2px;--star-period:4.08s;--star-delay:-5.68s"></i><i style="left:61%;top:11%;--star-size:2px;--star-period:4.56s;--star-delay:-6.39s"></i><i style="left:66%;top:25%;--star-size:3px;--star-period:5.04s;--star-delay:-7.10s"></i><i style="left:72%;top:5%;--star-size:2px;--star-period:5.52s;--star-delay:-7.81s"></i><i style="left:77%;top:17%;--star-size:2px;--star-period:6.00s;--star-delay:-8.52s"></i><i style="left:84%;top:24%;--star-size:2px;--star-period:6.48s;--star-delay:-9.23s"></i><i style="left:91%;top:11%;--star-size:2px;--star-period:3.60s;--star-delay:-9.94s"></i><i style="left:94%;top:33%;--star-size:3px;--star-period:4.08s;--star-delay:-10.65s"></i></div>
+      <div class="cloud" aria-hidden="true"></div>
+      <div class="sky-moon" aria-hidden="true"></div>
+      <div id="scene" class="scene">
+        <div id="far" class="plane far" aria-hidden="true"></div>
+        <div id="city" class="plane city" aria-hidden="true"></div>
+        <div id="water" class="plane water" aria-hidden="true"></div>
+        <div id="promenade" class="plane promenade" aria-hidden="true"></div>
+        <div id="life" class="plane life" aria-hidden="true"></div>
+        <div id="foreground" class="plane foreground" aria-hidden="true"></div>
+        <div id="light" class="plane light" aria-hidden="true">
+          <span class="prank-banner" style="left:365px;top:374px"><span class="prank-banner-symbol"><b>卐</b></span></span>
+          <span class="prank-banner" style="left:1545px;top:485px"><span class="prank-banner-symbol"><b>卐</b></span></span>
+          <span class="prank-banner" style="left:2730px;top:464px"><span class="prank-banner-symbol"><b>卐</b></span></span>
+          <span class="prank-banner" style="left:4100px;top:494px"><span class="prank-banner-symbol"><b>卐</b></span></span>
+        </div>
+        <div id="markers" class="plane markers"></div>
+      </div>
+      <div class="prank-tank" aria-hidden="true"><img src="./frank-tiger.webp" alt=""><span>HANNA</span></div>
+      <div class="vignette" aria-hidden="true"></div>
+    </div>
+    <header class="masthead">
+      <div class="tools">
+        <button id="music" class="glass" type="button" aria-pressed="false" hidden>▶</button>
+        <button id="theme" class="glass theme" type="button" aria-pressed="false" disabled><svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 15.1A9 9 0 0 1 8.9 3.2 9 9 0 1 0 20.8 15.1Z"/></svg><svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M4.9 4.9 7 7m10 10 2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg></button>
+        <button id="menu-button" class="glass" type="button" aria-controls="menu" aria-expanded="false">Details</button>
+      </div>
+    </header>
+    <p class="swipe-hint"><span aria-hidden="true">←</span><span id="hint"></span><span aria-hidden="true">→</span></p>
+    <section id="hero" class="hero" aria-labelledby="hero-title">
+      <p id="hero-title" class="hero-title"></p><p id="hero-date" class="hero-date"></p>
+    </section>
+    <nav id="menu" class="menu" aria-label="Wedding details" hidden></nav>
+    <section id="panel" class="panel" aria-labelledby="info-title" hidden>
+      <button id="close" class="close" aria-label="Close details" type="button">×</button>
+      <div id="content"></div>
+    </section>
+    <div id="gate" class="gate">
+      <div class="gate-card">
+        <span class="seal" aria-hidden="true">C</span>
+        <p id="gate-brand" class="gate-brand"></p>
+        <h1 id="gate-title"></h1>
+        <p id="gate-couple" class="gate-couple"></p>
+        <button id="open" class="glass primary" type="button" disabled hidden>Open invitation</button>
+        <button id="retry" class="glass" type="button" hidden>Retry</button>
+        <progress id="asset-progress" class="asset-progress" value="0" max="1" aria-label="Invitation loading progress"></progress>
+        <p id="loading" role="status">Loading the first view of Paris…</p>
+      </div>
+    </div>
+    <p id="notice" class="notice" role="status"></p>
+    <noscript><p class="noscript">Enable JavaScript to open this invitation.</p></noscript>
+  </main>
+  <audio id="bgMusic" preload="auto" loop hidden></audio>
+  <script>
+/* CUSTOMER SETTINGS — edit this block for each invitation. */
+// Copy this file for each client. Edit the wedding details below, keeping stop IDs and coordinates.
+const RSVP_SCRIPT_URL = ""; // Prank copy: no live responses
+window.wedding = {
+  // Set once for all customers. Upload the contents of assets/ to this directory.
+  assetBase: "https://raw.githubusercontent.com/cardiastudios/Wed/main/public/media/living-paris/",
+  // GitHub alternative: "https://raw.githubusercontent.com/cardiastudios/Wed/main/public/media/living-paris/",
+  brand: "Cardia Studios",
+  title: "",
+  bride: "Hanna",
+  groom: "TBD",
+  families: ["The Laurent family", "The Moreau family"],
+  intro: "Hanna has arrived. The groom is still to be determined.",
+  date: "2027-06-19T16:30:00+02:00",
+  locale: "en-GB",
+  language: "en",
+  direction: "ltr",
+  timeZone: "Europe/Paris",
+  defaultMode: "day",
+  ceremony: {
+    name: "Église Saint-Sulpice", time: "16:30", address: "2 Rue Palatine, 75006 Paris, France",
+    map: "https://www.google.com/maps/search/?api=1&query=Eglise+Saint-Sulpice+Paris",
+    note: "Please arrive 20 minutes before the ceremony."
+  },
+  reception: {
+    name: "Hôtel de Crillon", time: "19:00", address: "10 Place de la Concorde, 75008 Paris, France",
+    map: "https://www.google.com/maps/search/?api=1&query=Hotel+de+Crillon+Paris",
+    note: "Dinner and dancing to follow. Black tie optional."
+  },
+  programme: [["16:30","Ceremony"],["19:00","Cocktails"],["20:00","Dinner"],["22:00","Dancing"]],
+  rsvp: {
+    deadline: "1 May 2027", endpoint: RSVP_SCRIPT_URL, event: "", maxGuests: 20
+    // Paste a deployed Apps Script /exec URL into endpoint. Empty = local demo.
+  },
+  album: {
+    photos: [
+      {src:"assets/album-1.webp",alt:"Camille and Gabriel under blossoms"},
+      {src:"assets/album-2.webp",alt:"The couple on a Paris bridge"},
+      {src:"assets/album-3.webp",alt:"Camille and Gabriel at a candlelit reception"}
+    ],
+    url: "", // Optional final shared-album URL.
+    qr: ""   // Optional relative path to a QR image pointing at your shared album.
+  },
+  gifts: { message: "Your presence in Paris is the loveliest gift. If you’d like to send a wish, we’d love to hear from you.", registry: "" },
+  contact: { label: "WhatsApp the couple", url: "" },
+  farewell: "Until we meet under the Paris sky, with all our love.",
+  music:  "https://www.cardiastudios.com/media/living-paris/Hanna3.mp3", // Direct audio URL. Set to empty to hide the music control.
+  ui: {
+    details:"Details", rsvp:"RSVP", open:"Open invitation", retry:"Retry", skip:"Open wedding details",
+    loading:"Loading the first view of Paris…", failed:"The first view could not load. Retry or open the wedding details.",
+    hint:"Swipe left or right to explore", stationAction:"Tap to open", night:"Switch to night", day:"Switch to day", preparing:"Preparing the new light…",
+    modeError:"The alternate light could not load. Please try again.", musicOff:"Play music", musicOn:"Mute music",
+    begin:"Begin the journey", continue:"Continue", restart:"Return to the beginning", close:"Close details",
+    prev:"Previous location", directions:"Get directions", album:"Open the shared album",
+    guest:"Guest", name:"Full name", attendance:"Attendance", accepts:"Joyfully accepts", declines:"Regretfully declines",
+    note:"Message or dietary requirements", preview:"Preview RSVP", send:"Send RSVP",
+    demo:"Demo mode. No response leaves this page.", replyBy:"Kindly reply by {deadline}.",
+    previewed:"RSVP preview complete. No response was sent.",
+    sent:"Your response was submitted. This service does not provide a delivery receipt.",
+    invalid:"The RSVP endpoint is unavailable. Please contact the couple.",
+    registry:"View registry", sparkle:"Light up the Eiffel Tower"
+  },
+  stationLayout: { firstX: 390, spacing: 460, y: 530 },
+  stops: [
+    { id:"welcome", title:"Welcome", location:"Rue de l’Université" },
+    { id:"families", title:"Together with our families", location:"Left Bank cafés" },
+    { id:"date", title:"Save the date", location:"Tuileries garden walk" },
+    { id:"ceremony", title:"The ceremony", location:"Notre-Dame & the Seine" },
+    { id:"programme", title:"The programme", location:"Quai de la Seine" },
+    { id:"reception", title:"The reception", location:"Place de la Concorde" },
+    { id:"album", title:"The photo album", location:"Les quais de Paris" },
+    { id:"rsvp", title:"Will you join us?", location:"Café des Fleurs" },
+    { id:"gifts", title:"Gifts & wishes", location:"Jardin des Lanternes" },
+    { id:"farewell", title:"À bientôt", location:"Paris sur la Seine" }
+  ]
+};
+
+/** Resolve shared artwork and customer media from the same folder, unless given an absolute URL. */
+window.weddingAsset = function weddingAsset(file) {
+  const folder = (window.wedding.assetBase || "./assets/").replace(/\/?$/, "/");
+  const relative = file.replace(/^assets\//, "");
+  return new URL(relative, new URL(folder, document.baseURI)).href;
+};
+
+/* PANORAMA AND RSVP ENGINE */
+async function loadUntilReady(loadAsset){
+  let delay=1000;
+  for(;;){
+    try{return await loadAsset();}
+    catch{
+      await new Promise(resolve=>setTimeout(resolve,delay));
+      delay=Math.min(delay*2,15000);
+    }
+  }
+}
+
+// panorama.js
+/* One continuous 4875 × 820 world. Camera movement and ambient actors have
+   separate clocks so the city can keep moving while the panorama is parked. */
+window.createParis = function createParis(stage, onCamera, onExplore=()=>{}) {
+  const W=4875,H=820,TILE=975, LAST_TILE=Math.ceil(W/TILE)-1;
+  const view=stage.querySelector("#view"), scene=stage.querySelector("#scene");
+  scene.style.setProperty("--world-width",W+"px");
+  const reduced=matchMedia("(prefers-reduced-motion: reduce)");
+  const modes=["day","night"], roots={}, layers={};
+  const imgCache=new Map(), installed=new Set();
+  let mode="day", offset=0,target=0,scale=1,span=390,opened=false,drag=null,arrival=390;
+  let camFrame=0,lastCameraTime=0,touch=null,touchFrame=0,blockTouchClick=false,touchMode=matchMedia("(pointer: coarse)").matches,ambientFrame=0,oldTime=0,lifeTime=0,lastAmbient=0,flight=0;
+  let switching=false, preloadTimer=0, sparkTimer=0;
+  const actors=[];
+  const visibility=typeof IntersectionObserver==="function"?new IntersectionObserver(entries=>{
+    for(const entry of entries)entry.target.classList.toggle("ambient-off",!entry.isIntersecting);
+  },{root:view,rootMargin:"50px"}):null;
+  const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+  const by=(id)=>stage.querySelector("#"+id);
+  const farLayer=by("far"), foregroundLayer=by("foreground");
+  const tank=view.querySelector(".prank-tank");
+  let tankOffset=0;
+  const limit=()=>Math.max(0,W-span);
+  function art(file){return window.weddingAsset(file+".webp");}
+  function image(file,priority="auto",src=art(file)) {
+    if(imgCache.has(src)) return imgCache.get(src);
+    const promise=loadUntilReady(()=>new Promise((resolve,reject)=>{
+      const img=new Image();
+      let settled=false;
+      function finish(error){
+        if(settled) return;
+        settled=true;
+        if(error) reject(error); else resolve(img);
+      }
+      img.alt=""; img.decoding="async"; img.fetchPriority=priority;
+      img.onload=async()=>{
+        try { if(img.decode) await img.decode(); finish(); }
+        catch(error){finish(error);}
+      };
+      img.onerror=()=>finish(new Error(file+" is unavailable"));
+      img.src=src;
+    }));
+    imgCache.set(src,promise);
+    return promise;
+  }
+  function element(tag,cls) {
+    const node=document.createElement(tag); if(cls) node.className=cls; return node;
+  }
+  for(const id of ["sky","far","city","water","promenade","foreground"]){
+    roots[id]=by(id);layers[id]={};
+    for(const tone of modes){
+      const layer=element("div","tone");
+      roots[id].append(layer);layers[id][tone]=layer;
+    }
+  }
+  function at(node,x,y,w,h) {
+    node.style.left=x+"px";node.style.top=y+"px";
+    node.style.width=w+"px";if(h!==undefined)node.style.height=h+"px";
+    return node;
+  }
+  async function add(file,parent,cls,style={},priority="auto"){
+    const key=file+":"+cls;
+    if(installed.has(key)) return;
+    const img=await image(file,priority);
+    if(installed.has(key)) return;
+    img.className=cls;
+    Object.assign(img.style,style);
+    parent.append(img);
+    installed.add(key);
+  }
+  async function bed(tone,what,id,classname,priority) {
+    const file=what+"-"+tone;
+    if(installed.has(file)) return;
+    await image(file,priority);
+    if(installed.has(file)) return;
+    const base=element("div",classname);
+    base.style.backgroundImage="url("+JSON.stringify(art(file))+")";
+    layers[id][tone].append(base);
+    installed.add(file);
+  }
+  function tileIndices(){
+    const min=clamp(Math.floor((offset-160)/TILE),0,LAST_TILE);
+    const max=clamp(Math.floor((offset+span+160)/TILE),0,LAST_TILE);
+    return Array.from({length:max-min+1},(_,i)=>min+i);
+  }
+  function tile(tone,i,priority){
+    return add("city-"+tone+"-"+i,layers.city[tone],"city-tile",{
+      left:i*TILE+"px",width:(i===LAST_TILE?W-i*TILE:TILE+1)+"px",zIndex:"1"
+    },priority);
+  }
+  function essential(tone,priority="auto"){
+    return Promise.all([
+      add("sky-"+tone,layers.sky[tone],"sky-picture",{},priority),
+      add("preview-"+tone,layers.city[tone],"plate",{},priority),
+      bed(tone,"water","water","water-bed",priority),
+      bed(tone,"paving","promenade","pavement-bed",priority),
+      bed(tone,"quay","promenade","quay-wall",priority),
+      bed(tone,"viaduct","foreground","viaduct",priority),
+      add("reflection-"+tone,layers.water[tone],"piece river-reflection",{},priority),
+      ...tileIndices().map(i=>tile(tone,i,priority))
+    ]);
+  }
+  function showMode(tone){
+    for(const id of Object.keys(roots)){
+      const chosen=layers[id][tone], previous=layers[id][mode];
+      roots[id].append(chosen);
+      chosen.classList.add("current");
+      if(previous!==chosen)setTimeout(()=>{
+        if(mode!==previous.dataset.mode) previous.classList.remove("current");
+      },980);
+      previous.dataset.mode=mode;
+      chosen.dataset.mode=tone;
+    }
+    mode=tone; stage.classList.toggle("night",tone==="night");
+  }
+  function queueArt(){
+    if(!opened) return;
+    clearTimeout(preloadTimer);
+    const id=++flight;
+    const indices=tileIndices();
+    for(const i of indices) tile(mode,i).catch(()=>{});
+    const connection=navigator.connection;
+    if(connection?.saveData||/2g/.test(connection?.effectiveType||""))return;
+    preloadTimer=setTimeout(()=>{
+      if(document.hidden||id!==flight)return;
+      const neighbor=indices[indices.length-1]+1;
+      if(neighbor<=LAST_TILE) tile(mode,neighbor,"low").catch(()=>{});
+      essential(mode==="day"?"night":"day","low").catch(()=>{});
+    },1300);
+  }
+  let lastTileKey="",afterEiffel=false;
+  function paint(){
+    const past=offset>=550;
+    if(past!==afterEiffel){afterEiffel=past;stage.classList.toggle("past-eiffel",past);}
+    // Move the full scene as one layer. Only the distant and foreground layers need independent parallax.
+    scene.style.transform="scale("+scale+") translate3d("+(-offset)+"px,0,0)";
+    if(!touchMode){
+      farLayer.style.transform="translate3d("+(offset*.045)+"px,0,0)";
+      foregroundLayer.style.transform="translate3d("+(-offset*.018)+"px,0,0)";
+    }
+    const progress=offset/Math.max(1,limit());
+    const width=span*scale;
+    tank.style.transform="translate3d("+(width*(.09+.48*progress))+"px,0,0)";
+    if(Math.abs(offset-tankOffset)>.2)tank.firstElementChild.style.transform=offset<tankOffset?"scaleX(-1)":"scaleX(1)";
+    tankOffset=offset;
+    onCamera({center:offset+span/2});
+    if(reduced.matches&&opened)drawActors();
+  }
+  function updateVisibleTiles(){
+    const key=tileIndices().join(",");
+    if(key!==lastTileKey){lastTileKey=key;queueArt();}
+  }
+  function resize(){
+    const center=opened?offset+span/2:arrival;
+    scale=stage.clientHeight/H||1;span=stage.clientWidth/scale;
+    offset=target=clamp(center-span/2,0,limit());
+    paint();updateVisibleTiles();
+  }
+  function step(now){
+    camFrame=0;
+    // Strasbourg's 10% easing per 60 Hz frame, with the same timing on slower screens.
+    const frames=lastCameraTime?Math.min(9,(now-lastCameraTime)/(1000/60)):1;
+    lastCameraTime=now;
+    const delta=target-offset;
+    offset=clamp(Math.abs(delta*scale)<.4?target:offset+delta*(1-Math.pow(.9,frames)),0,limit());
+    paint();
+    if(offset!==target&&!document.hidden)camFrame=requestAnimationFrame(step);
+    else {lastCameraTime=0;updateVisibleTiles();}
+  }
+  function aim(x,instant=false){
+    target=clamp(x,0,limit());
+    if(instant||reduced.matches){offset=target;paint();updateVisibleTiles();return;}
+    if(!camFrame&&!document.hidden)camFrame=requestAnimationFrame(step);
+  }
+  function to(x,instant=false){aim(x-span/2,instant);}
+  function pointer(e){
+    if(!drag||drag.id!==e.pointerId)return;
+    const movement=drag.start-e.clientX;
+    if(!drag.active){
+      if(Math.abs(movement)<4)return;
+      onExplore();drag.active=true;
+      if(!view.hasPointerCapture(e.pointerId))view.setPointerCapture(e.pointerId);
+      view.classList.add("dragging");
+    }
+    // Same drag-base calculation and gains as Strasbourg. Convert screen pixels to world units.
+    aim(drag.base+movement*drag.gain/scale);
+  }
+  view.addEventListener("pointerdown",e=>{
+    if(!opened||e.pointerType==="touch"||e.button!==0||!e.isPrimary||e.target.closest("a"))return;
+    blockTouchClick=false;
+    drag={id:e.pointerId,start:e.clientX,base:target,gain:e.pointerType==="touch"?1.4:1.5,active:false};
+  });
+  view.addEventListener("pointermove",pointer);
+  function end(e){
+    if(!drag||drag.id!==e.pointerId)return;
+    drag=null;view.classList.remove("dragging");
+  }
+  for(const type of ["pointerup","pointercancel","pointerleave","lostpointercapture"])
+    view.addEventListener(type,e=>{if(type!=="pointerleave"||!view.hasPointerCapture(e.pointerId))end(e);});
+  function paintTouch(){
+    touchFrame=0;
+    offset=target;
+    paint();
+  }
+  view.addEventListener("touchstart",e=>{
+    blockTouchClick=false;
+    if(!opened||e.touches.length!==1)return;
+    cancelAnimationFrame(camFrame);camFrame=lastCameraTime=0;
+    target=offset;
+    touch={start:e.touches[0].clientX,base:offset,active:false,marker:e.target.closest(".marker")};
+  },{passive:true});
+  view.addEventListener("touchmove",e=>{
+    if(!touch||e.touches.length!==1)return;
+    const dx=touch.start-e.touches[0].clientX;
+    if(!touch.active){
+      if(Math.abs(dx)<4)return;
+      onExplore();touch.active=true;touchMode=true;blockTouchClick=true;
+      farLayer.style.transform=foregroundLayer.style.transform="";
+      view.classList.add("touch-dragging");
+    }
+    // One compositor update per display frame, with no easing backlog while holding a finger down.
+    target=clamp(touch.base+dx*1.4/scale,0,limit());
+    if(!touchFrame)touchFrame=requestAnimationFrame(paintTouch);
+  },{passive:true});
+  function endTouch(e){
+    if(!touch)return;
+    if(touch.active){
+      cancelAnimationFrame(touchFrame);paintTouch();updateVisibleTiles();
+      view.classList.remove("touch-dragging");
+    }
+    else if(e.type==="touchend"&&touch.marker){
+      const p=e.changedTouches[0];
+      if(p&&document.elementFromPoint(p.clientX,p.clientY)?.closest(".marker")===touch.marker){
+        touch.marker.click();
+        blockTouchClick=true;
+      }
+    }
+    touch=null;
+  }
+  view.addEventListener("touchend",endTouch,{passive:true});
+  view.addEventListener("touchcancel",endTouch,{passive:true});
+  view.addEventListener("click",e=>{
+    if(blockTouchClick&&e.detail!==0){e.preventDefault();e.stopImmediatePropagation();}
+    blockTouchClick=false;
+  },true);
+  view.addEventListener("wheel",e=>{
+    if(!opened)return;
+    const delta=(Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY)*(e.deltaMode===1?16:1);
+    if(!delta)return;
+    e.preventDefault();onExplore();aim(target+delta*1.8/scale);
+  },{passive:false});
+  view.addEventListener("keydown",e=>{
+    if(!opened||e.target!==view)return;
+    const delta={ArrowLeft:-span*.62,ArrowRight:span*.62,Home:-W,End:W}[e.key];
+    if(delta!==undefined){e.preventDefault();onExplore();aim(target+delta);}
+  });
+
+  function place(parent,file,x,y,w,h,cls="piece"){
+    const n=at(element("img",cls),x,y,w,h);
+    n.src=art(file);n.alt="";n.decoding="async";parent.append(n);
+    if(n.classList.contains("vegetation"))visibility?.observe(n);
+    return n;
+  }
+  async function setDecor(tone){
+    if(installed.has("decor-"+tone))return;
+    const decor=["distant-"+tone,"distant-east-"+tone];
+    await Promise.all(decor.map(file=>image(file,"low")));
+    if(installed.has("decor-"+tone))return;
+    const far=layers.far[tone];
+    place(far,"distant-"+tone,-90,240,4330,367);
+    place(far,"distant-east-"+tone,3860,265,1220,340);
+    installed.add("decor-"+tone);
+  }
+  function addWalker(file,start,end,y,speed,phase,flip,w=24,h=50,cycle=0){
+    const n=element("div","actor");n.style.width=w+"px";n.style.height=h+"px";
+    const facing=element("div","actor-face"),walk=element("div","actor-walk");
+    if(file==="walk-man"||file==="walk-woman")walk.classList.add(file);
+    walk.style.backgroundImage="url("+JSON.stringify(art(file))+")";walk.style.setProperty("--pace",(cycle||1.04-speed*.003)+"s");
+    facing.append(walk);n.append(facing);by("life").append(n);
+    actors.push({n,facing,walk,start,end,y,speed,flip,phase,w,h,type:"walker"});
+  }
+  function vehicle(file,start,end,y,speed,phase,w,h,type){
+    const n=element("img","vehicle");n.alt="";n.src=art(file);n.width=w;n.height=h;
+    by("life").append(n);actors.push({n,start,end,y,speed,phase,w,h,type});
+  }
+  const ambientV=element("div","ripples");by("water").append(ambientV);
+  const motes=element("div","motes"), fountain=element("div","fountain");
+  by("light").append(motes,fountain);visibility?.observe(fountain);
+  // This mesh of points follows the west landmark, in panorama coordinates.
+  for(let i=0;i<34;i++){
+    const y=91+(i*41%328),width=(y-81)*.134;
+    const x=373+(Math.sin(i*9.512))*width;
+    const n=at(element("i","spark"),x,y,3,3);
+    n.style.animationDelay=(-i*.14)+"s";motes.append(n);visibility?.observe(n);
+  }
+  for(const x of [146,482,755,1024,1380,1680,1970,2285,2575,2790,3010,3320,3590,3770]) {
+    const glow=at(element("i","lantern-glow"),x-24,537,74,91);
+    motes.append(glow);visibility?.observe(glow);
+  }
+  function startLife(){
+    const alternate=mode==="day"?"night":"day";
+    setDecor(mode).catch(()=>{});
+    if(!navigator.connection?.saveData)setTimeout(()=>setDecor(alternate).catch(()=>{}),3200);
+    Promise.all(["walk-woman","walk-man","boat","car","walk-dog","walk-cycle","car-ruby","car-blue"].map(file=>image(file,"low"))).then(()=>{
+      [
+        ["walk-woman",130,710,639,42,80,false],["walk-man",170,740,641,39,61,false],
+        ["walk-woman",730,1180,638,34,125,true],["walk-man",1205,1740,641,37,320,false],
+        ["walk-woman",1780,2320,640,39,98,true],["walk-man",2140,2710,642,35,110,false],
+        ["walk-woman",2700,3230,640,38,236,false],["walk-man",3190,3750,642,32,211,true]
+      ].forEach(row=>addWalker(...row));
+      addWalker("walk-dog",1490,2260,642,30,204,false,52,53,1.02);
+      addWalker("walk-cycle",640,3310,649,92,540,false,54,54,.75);
+      addWalker("walk-man",3970,4690,640,35,210,false);
+      vehicle("boat",100,4640,790,40,160,340,137,"boat");
+      vehicle("boat",180,4660,771,33,2260,340,137,"boat");
+      vehicle("boat",260,4660,808,30,3720,340,137,"boat");
+      vehicle("car",150,4630,651,102,660,170,52,"car");
+      vehicle("car-ruby",150,4630,646,95,1680,170,52,"car");
+      vehicle("car-blue",160,4630,650,91,2680,170,52,"car");
+      vehicle("car",150,4630,645,99,3800,170,52,"car");
+      for(let i=0;i<4;i++){
+        const n=element("div","bird");by("life").append(n);
+        actors.push({n,start:110,end:4610,y:173+i*12,speed:24+i*2,phase:780+i*41,w:23,h:18,type:"bird"});
+      }
+      ambient(performance.now());
+    }).catch(()=>{});
+  }
+  function ambient(now){
+    ambientFrame=0;
+    if(!opened||document.hidden)return;
+    if(!oldTime)oldTime=now;
+    if(!reduced.matches)lifeTime+=Math.min(.09,(now-oldTime)/1000);
+    oldTime=now;
+    drawActors();
+    if(!reduced.matches)ambientFrame=requestAnimationFrame(t=>{
+      if(t-lastAmbient>=32){lastAmbient=t;ambient(t);}
+      else ambientFrame=requestAnimationFrame(ambient);
+    });
+  }
+  function drawActors(){
+    for(const a of actors){
+      const range=a.end-a.start,travel=(lifeTime*a.speed+a.phase)%(2*range);
+      const reverse=travel>range;
+      const x=a.start+(reverse?2*range-travel:travel);
+      const displayedX=a.flip?a.end-(x-a.start):x;
+      const visible=displayedX+a.w>offset-125&&displayedX<offset+span+125;
+      if(visible!==a.visible){
+        a.visible=visible;a.n.hidden=!visible;a.n.classList.toggle("sleep",!visible||reduced.matches);
+      }
+      if(!visible)continue;
+      const drift=a.type==="boat"?Math.sin(lifeTime*1.6+a.phase)*2:a.type==="bird"?Math.sin(lifeTime*3+a.phase)*4:0;
+      const direction=(reverse!==!!a.flip)?-1:1;
+      a.n.style.transform="translate3d("+displayedX+"px,"+(a.y-a.h+drift)+"px,0) scaleX("+direction+")";
+    }
+  }
+  function resetAmbient(){
+    cancelAnimationFrame(ambientFrame);ambientFrame=0;oldTime=0;
+    if(opened&&!document.hidden)ambient(performance.now());
+  }
+  reduced.addEventListener?.("change",resetAmbient);
+  document.addEventListener("visibilitychange",()=>{
+    stage.classList.toggle("page-hidden",document.hidden);
+    if(document.hidden){cancelAnimationFrame(camFrame);camFrame=lastCameraTime=0;clearTimeout(preloadTimer);}
+    else {if(offset!==target)aim(target);queueArt();}
+    resetAmbient();
+  });
+  new ResizeObserver(resize).observe(stage);
+  resize();
+
+  return {
+    preloadImages(albumFiles){
+      const files=modes.flatMap(tone=>[
+        ...["sky","preview","water","paving","quay","viaduct","reflection","distant","distant-east"].map(name=>name+"-"+tone),
+        ...Array.from({length:LAST_TILE+1},(_,i)=>"city-"+tone+"-"+i)
+      ]);
+      files.push("walk-woman","walk-man","walk-dog","walk-cycle","boat","car","car-ruby","car-blue");
+      return [
+        ...files.map(file=>image(file)),
+        ...albumFiles.map(file=>image(file,"auto",window.weddingAsset(file))),
+        image("frank-tiger","high",new URL("./frank-tiger.webp",document.baseURI).href)
+      ];
+    },
+    async prepare(first,x){arrival=x;resize();await essential(first,"high");showMode(first);},
+    open(){to(arrival,true);opened=true;queueArt();startLife();},
+    to,
+    async change(){
+      if(switching)return mode;
+      switching=true;
+      const next=mode==="day"?"night":"day";
+      try{
+        await Promise.all([essential(next,"high"),setDecor(next)]);
+        // Camera can move while the new palette decodes.
+        await Promise.all(tileIndices().map(i=>tile(next,i,"high")));
+        showMode(next);queueArt();return next;
+      }finally{switching=false;}
+    },
+    focus(){view.focus({preventScroll:true});},
+    marker(x,y,label,actionLabel,action){
+      const n=element("button","marker");n.type="button";
+      n.style.left=x+"px";n.style.top=y+"px";
+      n.setAttribute("aria-label",label);n.setAttribute("aria-controls","panel");
+      const name=element("strong","marker-name"), hint=element("span","marker-action");
+      name.textContent="✦ "+label;hint.textContent=actionLabel;n.append(name,hint);
+      n.addEventListener("focus",()=>{if(opened&&n.matches(":focus-visible"))to(x,true);});
+      n.addEventListener("click",action);by("markers").append(n);return n;
+    },
+    sparkle(){
+      stage.classList.add("sparking");clearTimeout(sparkTimer);
+      sparkTimer=setTimeout(()=>stage.classList.remove("sparking"),2600);
+    }
+  };
+}
+
+;
+// qr.js
+// Byte-mode QR Model 2, version 6-L. Supports invitation URLs up to 134 UTF-8 bytes.
+window.drawParisQR = function (text, label) {
+  const message=new TextEncoder().encode(text);
+  if(message.length>134)return null;
+  const bits=[];
+  const append=(value,n)=>{for(let i=n-1;i>=0;i--)bits.push((value>>>i)&1);};
+  append(4,4);append(message.length,8);
+  for(const value of message)append(value,8);
+  append(0,Math.min(4,1088-bits.length));
+  while(bits.length%8)bits.push(0);
+  const data=[];
+  for(let i=0;i<bits.length;i+=8)data.push(bits.slice(i,i+8).reduce((x,b)=>2*x+b,0));
+  for(let i=0;data.length<136;i++)data.push(i%2?17:236);
+
+  function multiply(a,b){
+    let p=0;
+    while(b){if(b&1)p^=a;b>>>=1;a=(a<<1)^((a&128)?285:0);}
+    return p;
+  }
+  let generator=[1], root=1;
+  for(let i=0;i<18;i++){
+    const next=new Array(generator.length+1).fill(0);
+    generator.forEach((x,j)=>{next[j]^=x;next[j+1]^=multiply(x,root);});
+    generator=next;root=multiply(root,2);
+  }
+  const blocks=[data.slice(0,68),data.slice(68)];
+  const parity=blocks.map(block=>{
+    const work=block.concat(new Array(18).fill(0));
+    for(let i=0;i<68;i++){
+      const lead=work[i];
+      generator.forEach((x,j)=>{work[i+j]^=multiply(x,lead);});
+    }
+    return work.slice(68);
+  });
+  const stream=[];
+  for(const pair of [blocks,parity])for(let i=0;i<pair[0].length;i++)stream.push(pair[0][i],pair[1][i]);
+
+  const size=41, cells=Array.from({length:size},()=>new Array(size).fill(null));
+  function set(x,y,value){if(x>=0&&x<size&&y>=0&&y<size)cells[y][x]=value?1:0;}
+  function finder(x,y){
+    for(let dy=-4;dy<=4;dy++)for(let dx=-4;dx<=4;dx++){
+      const d=Math.max(Math.abs(dx),Math.abs(dy));set(x+dx,y+dy,d!==2&&d!==4);
+    }
+  }
+  for(let i=0;i<size;i++){set(6,i,i%2===0);set(i,6,i%2===0);}
+  finder(3,3);finder(size-4,3);finder(3,size-4);
+  for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++)
+    set(34+dx,34+dy,Math.max(Math.abs(dx),Math.abs(dy))!==1);
+  const format=0x77c4; // L error correction, mask pattern 0.
+  const bit=i=>(format>>>i)&1;
+  for(let i=0;i<6;i++)set(8,i,bit(i));
+  set(8,7,bit(6));set(8,8,bit(7));set(7,8,bit(8));
+  for(let i=9;i<15;i++)set(14-i,8,bit(i));
+  for(let i=0;i<8;i++)set(size-1-i,8,bit(i));
+  for(let i=8;i<15;i++)set(8,size-15+i,bit(i));
+  set(8,size-8,true);
+
+  let k=0,up=true;
+  for(let right=size-1;right>0;right-=2){
+    if(right===6)right=5;
+    for(let row=0;row<size;row++){
+      const y=up?size-1-row:row;
+      for(let x=right;x>=right-1;x--){
+        if(cells[y][x]!==null)continue;
+        const b=k<stream.length*8?(stream[k>>>3]>>>(7-(k&7)))&1:0;
+        cells[y][x]=b^(1-((x+y)&1));k++;
+      }
+    }
+    up=!up;
+  }
+  const canvas=document.createElement("canvas"),ctx=canvas.getContext("2d");
+  if(!ctx)return null;
+  canvas.className="qr";canvas.width=canvas.height=(size+8)*4;
+  canvas.setAttribute("role","img");canvas.setAttribute("aria-label",label);
+  ctx.fillStyle="#fff";ctx.fillRect(0,0,canvas.width,canvas.height);
+  ctx.fillStyle="#2f201d";
+  cells.forEach((row,y)=>row.forEach((cell,x)=>{if(cell)ctx.fillRect((x+4)*4,(y+4)*4,4,4);}));
+  return canvas;
+};
+
+;
+// invitation.js
+(() => {
+  const config=window.wedding, ui=config.ui;
+  const by=id=>document.getElementById(id);
+  const stage=by("stage"), panel=by("panel"), content=by("content"), menu=by("menu");
+  const layout=config.stationLayout||{firstX:390,spacing:460,y:530};
+  const stops=config.stops.filter(s=>s.enabled!==false).map((stop,i)=>({...stop,x:layout.firstX+i*layout.spacing}));
+  const couple=config.bride+" & "+config.groom;
+  const date=new Intl.DateTimeFormat(config.locale,{
+    dateStyle:"long",timeZone:config.timeZone
+  }).format(new Date(config.date));
+  let cameraStop=0,activePanel=null,lastTrigger=null,opened=false,loading=false;
+  const menuItems=[];
+  const query=new URLSearchParams(location.search);
+  const raw=query.get("guests")||"";
+  const named=[...new Set([raw,...["guest","invite","group","name","to"].map(k=>query.get(k)||"")]
+    .flatMap(x=>x.split(/[|,;\n]/)).map(x=>x.trim()).filter(x=>x&&!/^\d+$/.test(x)))];
+  const requested=parseInt(query.get("limit")||(/^\d+$/.test(raw)?raw:"")||
+    query.get("guestCount")||query.get("count")||String(named.length||1),10);
+  const guestLimit=Math.min(Math.max(1,config.rsvp.maxGuests||1),Math.max(1,requested||1),20);
+  function node(tag,text,cls){
+    const n=document.createElement(tag);
+    if(text)n.textContent=text;
+    if(cls)n.className=cls;
+    return n;
+  }
+  function addressUrl(url){
+    if(!url)return null;
+    try{const u=new URL(url,document.baseURI);return ["http:","https:"].includes(u.protocol)?u:null;}
+    catch{return null;}
+  }
+  function link(label,url){
+    const u=addressUrl(url);if(!u)return null;
+    const n=node("a",label+" ↗");n.href=u.href;n.target="_blank";n.rel="noopener noreferrer";return n;
+  }
+  const p=text=>node("p",text);
+  const camera=window.createParis(stage,({center})=>{
+    const nearest=Math.max(0,Math.min(stops.length-1,Math.round((center-layout.firstX)/layout.spacing)));
+    if(nearest===cameraStop)return;
+    cameraStop=nearest;
+    by("hero").hidden=cameraStop!==0||activePanel!==null;
+    if(activePanel===null)updateNav(cameraStop);
+  },()=>{
+    if(activePanel!==null){panel.hidden=true;activePanel=null;updateNav(cameraStop);by("hero").hidden=cameraStop!==0;}
+  });
+  function updateNav(index){
+    menuItems.forEach((item,i)=>{
+      if(i===index)item.setAttribute("aria-current","step");
+      else item.removeAttribute("aria-current");
+    });
+  }
+  function venue(value){
+    return [
+      node("p",value.name,"venue"),p(value.time),node("address",value.address),p(value.note),
+      link(ui.directions,value.map)
+    ];
+  }
+  function album(){
+    const group=node("div","","gallery");
+    const photoList=config.album.photos||[];
+    for(const item of photoList){
+      const img=node("img");img.src=window.weddingAsset(item.src);img.alt=item.alt;img.loading="lazy";img.decoding="async";
+      if(photoList.length){const a=link(item.alt,img.src);if(a){a.textContent="";a.append(img);group.append(a);}else group.append(img);}
+    }
+    const self=addressUrl(location.origin+location.pathname);
+    if(self)self.searchParams.set("stop","album");
+    const albumLink=addressUrl(config.album.url)||self;
+    const parts=[group,link(ui.album,config.album.url)];
+    if(config.album.url&&config.album.qr){
+      const img=node("img","","qr");img.src=window.weddingAsset(config.album.qr);img.alt=ui.album;img.loading="lazy";
+      const a=link(ui.album,config.album.url);
+      if(a){a.textContent="";a.append(img);parts.push(a);}
+    }else if(albumLink){
+      parts.push(window.drawParisQR(albumLink.href,ui.album));
+    }
+    return parts;
+  }
+  function sendToSheet(endpoint, payload){
+    // Match Strasbourg's URL-encoded form POST into a hidden iframe.
+    let frame=by("sheet-frame");
+    if(!frame){
+      frame=node("iframe");frame.name=frame.id="sheet-frame";frame.hidden=true;frame.title="RSVP submission";
+      document.body.append(frame);
+    }
+    const submission=node("form");
+    submission.method="POST";submission.enctype="application/x-www-form-urlencoded";
+    submission.target=frame.name;submission.action=endpoint.href;submission.hidden=true;
+    for(const [key,value] of Object.entries(payload)){
+      const field=node("input");field.type="hidden";field.name=key;field.value=String(value);submission.append(field);
+    }
+    document.body.append(submission);submission.submit();
+    setTimeout(()=>submission.remove(),1500);
+  }
+  const rsvpState={step:1,message:"",result:null,sending:false};
+  const guests=Array.from({length:guestLimit},(_,i)=>({name:named[i]||"",locked:!!named[i],attending:"Yes",slot:"Guest "+(i+1)}));
+  const guestNames=names=>names.length===2?names.join(" and "):names.length>2?names.slice(0,-1).join(", ")+" and "+names[names.length-1]:names[0]||"Guest";
+
+  function rsvp(){
+    const body=node("div","","guest-rsvp");
+    function render(){
+      const count=()=>guests.filter(g=>g.name.trim()&&g.attending==="Yes").length;
+      body.replaceChildren();
+      if(rsvpState.result){
+        const result=rsvpState.result;
+        const status=node("p",result.sent?"Thank you, "+result.name+"! Your RSVP was sent for "+result.count+" "+(result.count===1?"guest":"guests")+".": "Thank you, "+result.name+"! "+ui.previewed,"form-status");
+        status.setAttribute("role","status");body.append(status);return;
+      }
+      const dots=node("p",rsvpState.step===1?"● ○":"○ ●","rsvp-dots");
+      dots.setAttribute("aria-hidden","true");body.append(dots);
+      function button(label,action){
+        const b=node("button",label,"glass primary");b.type="button";b.addEventListener("click",action);return b;
+      }
+      if(rsvpState.step===1){
+        body.append(node("h3",named.length?guestNames(guests.filter(g=>g.locked).map(g=>g.name)):"Dear Guest","rsvp-greeting"));
+        const list=node("div","","rsvp-guest-list");
+        const total=node("p","Number of attending guests: "+count(),"form-status");
+        total.setAttribute("aria-live","polite");
+        const error=node("p","","form-status");error.setAttribute("role","alert");
+        guests.forEach((guest,i)=>{
+          const field=node("fieldset"),legend=node("legend",guest.locked?guest.name:guest.slot);
+          const name=node("input");name.value=guest.name;name.readOnly=guest.locked;name.placeholder="Enter name";
+          name.setAttribute("aria-label",guest.slot+" name");
+          const row=node("div","","rsvp-attendance");row.append(node("span","Attending?"));
+          for(const answer of ["Yes","No"]){
+            const l=node("label"),radio=node("input");radio.type="radio";radio.name="attending-"+i;radio.value=answer;radio.checked=guest.attending===answer;
+            radio.addEventListener("change",()=>{
+              const keepScrollTop=list.scrollTop;
+              guest.attending=answer;guest.manual=true;total.textContent="Number of attending guests: "+count();
+              requestAnimationFrame(()=>{list.scrollTop=keepScrollTop;});
+            });
+            l.append(radio,node("span",answer));row.append(l);
+          }
+          name.addEventListener("input",()=>{
+            const hasName=!!guest.name.trim();guest.name=name.value;
+            if(!hasName&&guest.name.trim()&&!guest.manual){
+              guest.attending="Yes";row.querySelector('input[value="Yes"]').checked=true;
+            }
+            total.textContent="Number of attending guests: "+count();error.textContent="";
+          });
+          field.append(legend,name,row);list.append(field);
+        });
+        body.append(list,total,error,button("Continue →",()=>{
+          if(!guests.some(g=>g.name.trim())){error.textContent="Please enter at least one guest name.";return;}
+          guests.filter(g=>!g.name.trim()).forEach(g=>{g.attending="No";});
+          rsvpState.step=2;render();body.querySelector("textarea").focus();
+        }));
+        return;
+      }
+      const label=node("label","Leave a loving message (optional)"),message=node("textarea");
+      message.rows=4;message.placeholder="Share a lovely wish for "+couple+"…";message.value=rsvpState.message;
+      message.addEventListener("input",()=>{rsvpState.message=message.value;});label.append(message);
+      const controls=node("div","","rsvp-buttons"),error=node("p","","form-status");
+      error.setAttribute("role","alert");
+      const back=button("Back",()=>{rsvpState.step=1;render();});
+      const send=button(rsvpState.sending?ui.sending||"Sending…":"Send ✦",()=>{
+        const url=addressUrl(config.rsvp.endpoint);
+        if(config.rsvp.endpoint&&(!url||url.protocol!=="https:")){error.textContent=ui.invalid;return;}
+        const people=guests.filter(g=>g.name.trim());
+        const yes=people.filter(g=>g.attending==="Yes"),no=people.filter(g=>g.attending==="No");
+        const name=guestNames(people.map(g=>g.name.trim()));
+        const size=yes.length;
+        rsvpState.sending=true;send.disabled=back.disabled=true;send.textContent="Sending…";
+        try{if(url)sendToSheet(url,{
+          guest_name:name,guest_count:size,
+          attending_guests:yes.map(g=>g.name.trim()).join(", "),
+          not_attending_guests:no.map(g=>g.name.trim()).join(", "),
+          individual_responses:people.map(g=>g.slot+" - "+g.name.trim()+": "+g.attending).join("\n"),
+          message:rsvpState.message.trim(),event:config.rsvp.event||couple,page_url:location.href,submitted_at:new Date().toISOString()
+        });}catch{
+          rsvpState.sending=false;send.disabled=back.disabled=false;send.textContent="Send ✦";error.textContent=ui.invalid;return;
+        }
+        setTimeout(()=>{rsvpState.result={name,count:size,sent:!!url};rsvpState.sending=false;
+          const visible=panel.querySelector(".guest-rsvp");if(visible)visible.replaceWith(rsvp());},700);
+      });
+      send.disabled=back.disabled=rsvpState.sending;controls.append(back,send);
+      body.append(label,controls,error);
+      if(!config.rsvp.endpoint)body.append(node("p",ui.demo,"form-status"));
+    }
+    render();return body;
+  }
+  function describe(stop){
+    switch(stop.id){
+      case "welcome":return [p(config.intro),p(date)];
+      case "families":return [...config.families.map(x=>node("p",x,"venue")),p(config.intro)];
+      case "date":return [node("p",date,"venue"),p(config.ceremony.time)];
+      case "ceremony":return venue(config.ceremony);
+      case "programme":{
+        const list=node("ul","","schedule");
+        for(const [time,title] of config.programme){
+          const item=node("li");item.append(node("strong",time),node("span",title));list.append(item);
+        }
+        return [list];
+      }
+      case "reception":return venue(config.reception);
+      case "album":return album();
+      case "rsvp":return [p(ui.replyBy.replace("{deadline}",config.rsvp.deadline)),rsvp(),link(config.contact.label,config.contact.url)];
+      case "gifts":return [p(config.gifts.message),link(ui.registry,config.gifts.registry),link(config.contact.label,config.contact.url)];
+      case "farewell":return [p(config.farewell),node("p",couple,"venue"),link(config.contact.label,config.contact.url)];
+      default:return [];
+    }
+  }
+  function menuOpen(value){menu.hidden=!value;by("menu-button").setAttribute("aria-expanded",String(value));}
+  function closePanel(){
+    panel.hidden=true;
+    activePanel=null;
+    updateNav(cameraStop);
+    by("hero").hidden=cameraStop!==0;
+    if(lastTrigger?.isConnected)lastTrigger.focus({preventScroll:true});
+  }
+  function select(index,trigger,move=true){
+    const stop=stops[index];if(!stop)return;
+    menuOpen(false);activePanel=index;lastTrigger=trigger;
+    if(move)camera.to(stop.x);
+    const heading=node("h2",stop.id==="welcome"?couple:stop.title,"info-title");
+    heading.id="info-title";heading.tabIndex=-1;
+    content.replaceChildren(node("p",stop.location,"kicker"),heading,...describe(stop).filter(Boolean));
+    panel.hidden=false;panel.scrollTop=0;updateNav(index);heading.focus({preventScroll:true});
+    by("hero").hidden=true;
+  }
+  function modeButton(mode){
+    const button=by("theme");
+    // The outlined icon displays the mode the button will switch to.
+    button.setAttribute("aria-label",mode==="day"?ui.night:ui.day);
+    button.title=mode==="day"?ui.night:ui.day;
+    button.setAttribute("aria-pressed",String(mode==="night"));
+  }
+  const audio=config.music?document.getElementById("bgMusic"):null;
+  if(audio)audio.src=window.weddingAsset(config.music);
+  async function load(){
+    if(loading)return;
+    loading=true;by("retry").hidden=true;by("open").disabled=true;by("open").hidden=true;
+    const mode=config.defaultMode==="night"?"night":"day";
+    const albumFiles=(config.album.photos||[]).map(photo=>photo.src).filter(Boolean);
+    if(config.album.qr)albumFiles.push(config.album.qr);
+    const tasks=camera.preloadImages(albumFiles);
+    // Audio buffers independently, as in Strasbourg.
+    const progress=by("asset-progress");progress.max=tasks.length;progress.value=0;
+    let loaded=0;
+    function update(){progress.value=loaded;by("loading").textContent="Loading invitation… "+Math.min(99,Math.floor(100*loaded/tasks.length))+"%";}
+    update();
+    try{
+      await Promise.all(tasks.map(task=>task.then(()=>{loaded++;update();})));
+      await loadUntilReady(()=>camera.prepare(mode,stops[0].x));
+      progress.value=progress.max;
+      modeButton(mode);by("open").disabled=false;by("open").hidden=false;by("loading").textContent="Ready to open";
+    }
+    finally{loading=false;}
+  }
+  function open(fallback=false){
+    if(opened)return;
+    opened=true;by("gate").hidden=true;
+    stage.querySelectorAll(".view,.masthead").forEach(el=>{el.inert=false;});by("theme").disabled=fallback;
+    by("menu-button").hidden=!fallback;
+    if(!fallback){
+      camera.open();camera.focus();
+      if(audio)audio.play().catch(()=>{
+        by("notice").textContent="Tap the music button to play.";
+      });
+      const deepLink=stops.findIndex(stop=>stop.id===query.get("stop"));
+      if(deepLink>=0)select(deepLink,by("markers").children[deepLink]);
+    }
+    else select(0,by("menu-button"),false);
+  }
+  document.title=config.title+" · "+couple;
+  document.documentElement.lang=config.language;document.documentElement.dir=config.direction||"ltr";
+  stage.setAttribute("aria-label",config.title);
+  by("gate-brand").textContent=config.brand;
+  by("gate-title").textContent=config.title;by("gate-couple").textContent=couple;
+  by("hero-title").textContent=couple;by("hero-date").textContent=date;
+  by("hint").textContent=ui.hint;by("menu-button").textContent=ui.details;
+  by("close").setAttribute("aria-label",ui.close);
+  by("open").textContent=ui.open;by("retry").textContent=ui.retry;
+  by("menu-button").addEventListener("click",()=>menuOpen(menu.hidden));
+  by("close").addEventListener("click",closePanel);
+  stops.forEach((stop,i)=>{
+    const button=node("button",stop.title);button.type="button";
+    button.addEventListener("click",()=>select(i,by("menu-button")));
+    menu.append(button);menuItems.push(button);
+  });
+  stops.forEach((stop,i)=>{
+    const label=stop.id==="rsvp"?ui.rsvp:stop.title;
+    const marker=camera.marker(stop.x,layout.y,label,ui.stationAction||"Tap to open",()=>{
+      if(stop.id==="welcome")camera.sparkle();
+      select(i,marker,false);
+    });
+    marker.dataset.station=stop.id;
+  });
+  by("open").addEventListener("click",()=>open());
+  by("retry").addEventListener("click",load);
+  by("theme").addEventListener("click",async()=>{
+    const button=by("theme");button.disabled=true;button.setAttribute("aria-busy","true");
+    by("notice").textContent=ui.preparing;
+    try{modeButton(await camera.change());by("notice").textContent="";}
+    catch{by("notice").textContent=ui.modeError;}
+    finally{button.disabled=false;button.removeAttribute("aria-busy");}
+  });
+  document.addEventListener("keydown",e=>{
+    if(e.key!=="Escape")return;
+    if(!menu.hidden){menuOpen(false);by("menu-button").focus();}
+    else if(!panel.hidden)closePanel();
+  });
+  if(audio){
+    const button=by("music");audio.preload="auto";audio.loop=true;button.hidden=false;
+    function sound(){
+      const label=audio.paused?ui.musicOff:ui.musicOn;
+      button.textContent=audio.paused?"▶":"Ⅱ";
+      button.setAttribute("aria-label",label);button.title=label;
+      button.setAttribute("aria-pressed",String(!audio.paused));
+    }
+    sound();
+    audio.addEventListener("playing",sound);audio.addEventListener("pause",sound);
+    button.addEventListener("click",()=>{
+      if(!audio.paused){audio.pause();return;}
+      by("notice").textContent="";
+      audio.play().catch(()=>{by("notice").textContent=ui.musicOff;});
+    });
+  }
+  stage.querySelectorAll(".view,.masthead").forEach(el=>{el.inert=true;});
+  updateNav(0);void load();
+})();
+
+  </script>
+</body>
+</html>
