@@ -193,7 +193,6 @@ form .glass { justify-self:start; }
 .stage.night.past-eiffel .sky-moon { opacity:.91; }
 .stage:not(.past-eiffel) .sky-moon { transition:none; }
 @media (prefers-reduced-motion:reduce) { .sky-moon { transition:none; } }
-.asset-progress { display:block; width:min(100%,235px); height:8px; margin:13px auto 0; accent-color:#e5bc83; }
   
 /* Keep tile z-order inside its plane so it cannot cover the pedestrian lane. */
 .scene .far { z-index:0; }
@@ -268,10 +267,7 @@ form .glass { justify-self:start; }
         <p id="gate-brand" class="gate-brand"></p>
         <h1 id="gate-title"></h1>
         <p id="gate-couple" class="gate-couple"></p>
-        <button id="open" class="glass primary" type="button" disabled hidden>Open invitation</button>
-        <button id="retry" class="glass" type="button" hidden>Retry</button>
-        <progress id="asset-progress" class="asset-progress" value="0" max="1" aria-label="Invitation loading progress"></progress>
-        <p id="loading" role="status">Loading the first view of Paris…</p>
+        <button id="open" class="glass primary" type="button">Open invitation</button>
       </div>
     </div>
     <p id="notice" class="notice" role="status"></p>
@@ -745,19 +741,7 @@ window.createParis = function createParis(stage, onCamera, onExplore=()=>{}) {
   resize();
 
   return {
-    preloadImages(albumFiles){
-      const files=modes.flatMap(tone=>[
-        ...["sky","preview","water","paving","quay","viaduct","reflection","distant","distant-east"].map(name=>name+"-"+tone),
-        ...Array.from({length:LAST_TILE+1},(_,i)=>"city-"+tone+"-"+i)
-      ]);
-      files.push("walk-woman","walk-man","walk-dog","walk-cycle","boat","car","car-ruby","car-blue");
-      return [
-        ...files.map(file=>image(file)),
-        ...albumFiles.map(file=>image(file,"auto",window.weddingAsset(file))),
-        image("frank-tiger","high",new URL("./frank-tiger.webp",document.baseURI).href)
-      ];
-    },
-    async prepare(first,x){arrival=x;resize();await essential(first,"high");showMode(first);},
+    async prepare(first,x){arrival=x;resize();showMode(first);await essential(first,"high");},
     open(){to(arrival,true);opened=true;queueArt();startLife();},
     to,
     async change(){
@@ -882,7 +866,7 @@ window.drawParisQR = function (text, label) {
   const date=new Intl.DateTimeFormat(config.locale,{
     dateStyle:"long",timeZone:config.timeZone
   }).format(new Date(config.date));
-  let cameraStop=0,activePanel=null,lastTrigger=null,opened=false,loading=false;
+  let cameraStop=0,activePanel=null,lastTrigger=null,opened=false;
   const menuItems=[];
   const query=new URLSearchParams(location.search);
   const raw=query.get("guests")||"";
@@ -1099,26 +1083,6 @@ window.drawParisQR = function (text, label) {
   }
   const audio=config.music?document.getElementById("bgMusic"):null;
   if(audio)audio.src=window.weddingAsset(config.music);
-  async function load(){
-    if(loading)return;
-    loading=true;by("retry").hidden=true;by("open").disabled=true;by("open").hidden=true;
-    const mode=config.defaultMode==="night"?"night":"day";
-    const albumFiles=(config.album.photos||[]).map(photo=>photo.src).filter(Boolean);
-    if(config.album.qr)albumFiles.push(config.album.qr);
-    const tasks=camera.preloadImages(albumFiles);
-    // Audio buffers independently, as in Strasbourg.
-    const progress=by("asset-progress");progress.max=tasks.length;progress.value=0;
-    let loaded=0;
-    function update(){progress.value=loaded;by("loading").textContent="Loading invitation… "+Math.min(99,Math.floor(100*loaded/tasks.length))+"%";}
-    update();
-    try{
-      await Promise.all(tasks.map(task=>task.then(()=>{loaded++;update();})));
-      await loadUntilReady(()=>camera.prepare(mode,stops[0].x));
-      progress.value=progress.max;
-      modeButton(mode);by("open").disabled=false;by("open").hidden=false;by("loading").textContent="Ready to open";
-    }
-    finally{loading=false;}
-  }
   function open(fallback=false){
     if(opened)return;
     opened=true;by("gate").hidden=true;
@@ -1142,7 +1106,7 @@ window.drawParisQR = function (text, label) {
   by("hero-title").textContent=couple;by("hero-date").textContent=date;
   by("hint").textContent=ui.hint;by("menu-button").textContent=ui.details;
   by("close").setAttribute("aria-label",ui.close);
-  by("open").textContent=ui.open;by("retry").textContent=ui.retry;
+  by("open").textContent=ui.open;
   by("menu-button").addEventListener("click",()=>menuOpen(menu.hidden));
   by("close").addEventListener("click",closePanel);
   stops.forEach((stop,i)=>{
@@ -1159,10 +1123,8 @@ window.drawParisQR = function (text, label) {
     marker.dataset.station=stop.id;
   });
   by("open").addEventListener("click",()=>open());
-  by("retry").addEventListener("click",load);
   by("theme").addEventListener("click",async()=>{
     const button=by("theme");button.disabled=true;button.setAttribute("aria-busy","true");
-    by("notice").textContent=ui.preparing;
     try{modeButton(await camera.change());by("notice").textContent="";}
     catch{by("notice").textContent=ui.modeError;}
     finally{button.disabled=false;button.removeAttribute("aria-busy");}
@@ -1189,7 +1151,10 @@ window.drawParisQR = function (text, label) {
     });
   }
   stage.querySelectorAll(".view,.masthead").forEach(el=>{el.inert=true;});
-  updateNav(0);void load();
+  updateNav(0);
+  const initialMode=config.defaultMode==="night"?"night":"day";
+  modeButton(initialMode);
+  camera.prepare(initialMode,stops[0].x).catch(()=>{});
 })();
 
   </script>
