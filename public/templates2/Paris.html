@@ -74,9 +74,29 @@ button:disabled { cursor:default; opacity:.5; }
 .panel address { font-style:normal; }
 .panel a { display:inline-block; padding:8px 0; min-height:42px; color:#6c3e3d; text-underline-offset:3px; }
 .venue { font:21px/1.2 var(--serif)!important; }
-.gallery { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:4px; margin-top:8px; }
-.gallery img { width:100%; aspect-ratio:4/5; object-fit:cover; border-radius:4px; }
-.qr { display:block; width:147px; max-width:100%; height:auto; image-rendering:pixelated; }
+.gallery-preview { display:block; width:min(100%,220px); max-height:22vh; object-fit:cover; border-radius:6px; margin:0 auto 10px; }
+.invitation-dialog { position:fixed; inset:0; width:min(100%,540px); max-width:none; max-height:none; margin:auto; padding:0; border:0; color:#51342d; background:#fff5e6; }
+.invitation-dialog::backdrop { background:#211922d9; }
+.dialog-body { padding:24px 20px max(24px,env(safe-area-inset-bottom)); }
+.dialog-bar { position:sticky; top:0; z-index:1; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:max(8px,env(safe-area-inset-top)) 16px 8px; background:inherit; }
+.dialog-bar h2 { margin:0; }
+.dialog-bar .close { position:static; flex:none; width:44px; }
+.invitation-dialog .rsvp-guest-list { max-height:none; }
+.invitation-dialog .glass { min-height:44px; }
+.album-dialog { width:100%; height:100%; background:#241b23; color:#fff2dc; }
+.album-dialog .info-title,.album-dialog .close { color:inherit; }
+.album-dialog .dialog-body { display:grid; grid-template-columns:44px minmax(0,1fr) 44px; grid-template-rows:minmax(0,1fr) auto; align-items:center; gap:4px; height:calc(100% - 70px); padding:8px; touch-action:pan-y pinch-zoom; }
+.album-dialog img { width:100%; height:100%; min-height:0; object-fit:contain; grid-column:1/-1; grid-row:1; }
+.album-dialog .glass { z-index:1; grid-row:1; }
+.album-prev { grid-column:1; }
+.album-next { grid-column:3; }
+.album-counter { grid-column:1/-1; text-align:center; margin:0; }
+@media (max-width:600px) {
+  .rsvp-dialog { width:100%; height:100%; }
+}
+@media (min-width:601px) {
+  .rsvp-dialog { max-height:90dvh; border-radius:15px; }
+}
 .schedule { margin:0; padding:0; list-style:none; }
 .schedule li { display:flex; gap:10px; padding:5px 0; border-bottom:1px solid #99755d37; }
 form { display:grid; gap:7px; }
@@ -114,7 +134,7 @@ form .glass { justify-self:start; }
 .actor-walk { width:100%; height:100%; background-size:800% 100%; background-repeat:no-repeat; animation:walk var(--pace,.92s) steps(8) infinite; }
 @keyframes walk { from { background-position:0 0; } to { background-position:114.285714% 0; } }
 .actor::before { content:""; position:absolute; bottom:-1px; left:13%; width:74%; height:6px; border-radius:50%; background:#251e2c; filter:blur(2px); opacity:.26; }
-.night .actor-face,.night .vehicle { filter:brightness(.71) saturate(.72) sepia(.06); }
+.night .actor-face,.night .vehicle-art { filter:brightness(.71) saturate(.72) sepia(.06); }
 .sleep .actor-walk,.page-hidden *, .page-hidden *::before { animation-play-state:paused!important; }
 .vegetation { transform-origin:center bottom; animation:sway 6s ease-in-out infinite alternate; }
 @keyframes sway { to { transform:rotate(1.3deg); } }
@@ -127,9 +147,9 @@ form .glass { justify-self:start; }
 @keyframes twinkle { from { opacity:.05; } to { opacity:1; } }
 .bird { position:absolute; font:23px var(--serif); color:#3a303b; opacity:.55; }
 .night .bird { opacity:.20; }
-.marker { position:absolute; z-index:2; pointer-events:auto; display:grid; place-items:center; gap:2px; min-width:112px; max-width:190px; min-height:58px; padding:7px 15px; border-radius:24px; border:2px solid #f8d59b; background:#34232afa; color:#fff0cf; transform:translate(-50%,-50%); box-shadow:0 4px 20px #211825b0; touch-action:none; }
-.marker-name { font:700 15px/1.1 var(--serif); }
-.marker-action { font-size:9px; letter-spacing:.12em; text-transform:uppercase; }
+.marker { position:absolute; z-index:2; pointer-events:auto; display:grid; place-items:center; width:52px; height:52px; padding:0; border-radius:50%; border:1px solid #f8d59b; background:#34232afa; color:#fff0cf; transform:translate(-50%,-50%); box-shadow:0 0 16px #ffc66fac; touch-action:none; font:26px/1 Georgia,serif; }
+.marker span { animation:station-glow 2.3s ease-in-out infinite alternate; text-shadow:0 0 9px #ffc36d; }
+@keyframes station-glow { to { opacity:.72; } }
 .marker:hover { background:#604232; }
 @media (prefers-reduced-motion:reduce) { *,*::before { animation:none!important; transition:none!important; } }
 
@@ -139,7 +159,24 @@ form .glass { justify-self:start; }
 @keyframes wing { from { rotate:-14deg; } to { rotate:25deg; } }
 
 .sky .tone[data-mode="night"] img { filter:brightness(.73) saturate(.77); }
-.actor-face,.vehicle { transition:filter .85s ease; }
+.actor-face,.vehicle-art { transition:filter .85s ease; }
+.vehicle-art { display:block; width:100%; height:100%; }
+.vehicle::before,.vehicle::after { content:""; position:absolute; pointer-events:none; opacity:0; transition:opacity .85s ease; }
+.night .vehicle::before,.night .vehicle::after { opacity:1; }
+.vehicle-car::before { top:49%; right:3%; width:5px; height:5px; border-radius:50%; background:#fff2bf; box-shadow:0 0 6px 2px #ffe4a6,5px 0 12px 3px #ffc46590; }
+.vehicle-car::after { top:53%; left:3%; width:3px; height:4px; border-radius:50%; background:#ff725b; box-shadow:0 0 5px 2px #e64d3d9c; }
+.vehicle-boat::before {
+  inset:0;
+  background:
+    radial-gradient(ellipse 14px 12px at 33% 36%,#ffe3a5ac,transparent),
+    radial-gradient(ellipse 14px 12px at 49% 36%,#ffe3a5ac,transparent),
+    radial-gradient(ellipse 14px 12px at 65% 36%,#ffe3a5ac,transparent);
+}
+.vehicle-boat::after { top:40%; right:5%; width:5px; height:5px; border-radius:50%; background:#fff0bb; box-shadow:0 0 8px 3px #ffcf78a0; }
+.wedding-list { margin:8px 0 0; padding:8px 0; border-block:1px solid #99755d37; }
+.wedding-list div + div { margin-top:8px; }
+.wedding-list dt { font-weight:700; }
+.wedding-list dd { margin:2px 0 0; overflow-wrap:anywhere; }
 .fountain { position:absolute; left:2087px; top:552px; width:19px; height:36px; opacity:.52; background:radial-gradient(ellipse at 50% 100%,#dfe9ed75,transparent 56%); }
 .fountain::before,.fountain::after { content:""; position:absolute; left:50%; bottom:4px; width:1px; height:24px; background:#f7f5e3b0; transform-origin:center bottom; animation:waterjet 1.3s ease-in-out infinite alternate; }
 .fountain::after { transform:rotate(12deg); animation-delay:-.65s; }
@@ -153,7 +190,7 @@ form .glass { justify-self:start; }
 /* The bank masks the upper water edge. The bridge is a continuous foreground span. */
 .quay-wall,.viaduct { position:absolute; background-repeat:repeat-x; }
 .quay-wall { inset:651px 0 auto; height:34px; background-size:800px 34px; box-shadow:0 4px 6px #141a2266; }
-.viaduct { left:-95px; right:-95px; top:692px; height:128px; background-size:185px 128px; }
+.viaduct { left:-95px; right:-95px; top:742px; height:128px; background-size:185px 128px; }
 
 .masthead { justify-content:flex-end; }
 .swipe-hint { top:auto; bottom:max(12px,env(safe-area-inset-bottom)); left:50%; transform:translateX(-50%); z-index:3; width:max-content; max-width:calc(100% - 20px); text-align:center; padding:8px 15px; background:#fff2dcee; border:1px solid #e9c693; border-radius:24px; color:#4a3027; text-shadow:none; font-size:11px; font-weight:700; letter-spacing:.04em; }
@@ -319,23 +356,27 @@ window.wedding = {
       {src:"assets/album-2.webp",alt:"The couple on a Paris bridge"},
       {src:"assets/album-3.webp",alt:"Camille and Gabriel at a candlelit reception"}
     ],
-    url: "", // Optional final shared-album URL.
-    qr: ""   // Optional relative path to a QR image pointing at your shared album.
+    url: "" // Optional shared-album link. Set fullSrc on a photo to use a larger image in the viewer.
   },
-  gifts: { message: "Your presence in Paris is the loveliest gift. If you’d like to send a wish, we’d love to hear from you.", registry: "" },
+  gifts: {
+    message: "Your presence is the greatest gift. For those who wish to contribute, you may do so via our accounts:",
+    whishMoney: "xxxxx",
+    bankAccount: "xxxx",
+    registry: ""
+  },
   contact: { label: "WhatsApp the couple", url: "" },
   farewell: "Until we meet under the Paris sky, with all our love.",
  music: "assets/paris-waltz.wav", // Opt-in only. Set to empty to hide.// Opt-in only. Set to empty to hide.
   ui: {
     details:"Details", rsvp:"RSVP", open:"Open invitation", retry:"Retry", skip:"Open wedding details",
     loading:"Loading the first view of Paris…", failed:"The first view could not load. Retry or open the wedding details.",
-    hint:"Swipe left or right to explore", stationAction:"Tap to open", night:"Switch to night", day:"Switch to day", preparing:"Preparing the new light…",
+    hint:"Swipe left or right to explore", night:"Switch to night", day:"Switch to day", preparing:"Preparing the new light…",
     modeError:"The alternate light could not load. Please try again.", musicOff:"Play music", musicOn:"Mute music",
     begin:"Begin the journey", continue:"Continue", restart:"Return to the beginning", close:"Close details",
     prev:"Previous location", directions:"Get directions", album:"Open the shared album",
     guest:"Guest", name:"Full name", attendance:"Attendance", accepts:"Joyfully accepts", declines:"Regretfully declines",
     note:"Message or dietary requirements", preview:"Preview RSVP", send:"Send RSVP",
-    demo:"Demo mode. No response leaves this page.", replyBy:"Kindly reply by {deadline}.",
+    demo:"Demo mode. No response leaves this page.", replyBy:"Kindly confirm your attendance by {deadline}.",
     previewed:"RSVP preview complete. No response was sent.",
     sent:"Your response was submitted. This service does not provide a delivery receipt.",
     invalid:"The RSVP endpoint is unavailable. Please contact the couple.",
@@ -650,7 +691,9 @@ window.createParis = function createParis(stage, onCamera, onExplore=()=>{}) {
     actors.push({n,facing,walk,start,end,y,speed,flip,phase,w,h,type:"walker"});
   }
   function vehicle(file,start,end,y,speed,phase,w,h,type){
-    const n=element("img","vehicle");n.alt="";n.src=art(file);n.width=w;n.height=h;
+    const n=element("div","vehicle vehicle-"+type), artImage=element("img","vehicle-art");
+    n.style.width=w+"px";n.style.height=h+"px";
+    artImage.alt="";artImage.src=art(file);n.append(artImage);
     by("life").append(n);actors.push({n,start,end,y,speed,phase,w,h,type});
   }
   const ambientV=element("div","ripples");by("water").append(ambientV);
@@ -680,14 +723,23 @@ window.createParis = function createParis(stage, onCamera, onExplore=()=>{}) {
       ].forEach(row=>addWalker(...row));
       addWalker("walk-dog",1490,2260,642,30,204,false,52,53,1.02);
       addWalker("walk-cycle",640,3310,649,92,540,false,54,54,.75);
-      addWalker("walk-man",3970,4690,640,35,210,false);
-      vehicle("boat",100,4640,790,40,160,340,137,"boat");
-      vehicle("boat",180,4660,771,33,2260,340,137,"boat");
-      vehicle("boat",260,4660,808,30,3720,340,137,"boat");
-      vehicle("car",150,4630,651,102,660,170,52,"car");
-      vehicle("car-ruby",150,4630,646,95,1680,170,52,"car");
-      vehicle("car-blue",160,4630,650,91,2680,170,52,"car");
-      vehicle("car",150,4630,645,99,3800,170,52,"car");
+      [
+        ["walk-man",430,1020,639,32,415,true],["walk-woman",1010,1510,641,38,205,false],
+        ["walk-man",1450,1990,637,34,290,true],["walk-woman",2260,2800,637,36,480,true],
+        ["walk-man",2540,3060,642,40,140,false],["walk-woman",3320,3840,639,34,380,true],
+        ["walk-man",3690,4310,641,39,95,false],["walk-woman",4100,4750,638,33,435,true],
+        ["walk-man",3970,4690,640,35,210,false]
+      ].forEach(row=>addWalker(...row));
+      vehicle("boat",100,4640,790,40,160,350,137,"boat");
+      vehicle("boat",100,4640,790,40,2260,350,137,"boat");
+      vehicle("boat",260,4660,808,30,3720,350,137,"boat");
+      // Cars share a speed and equal spacing, and wrap beyond the panorama edges.
+      const left=-200,right=W+200;
+      const fleet=["car","car-blue","car-ruby","car","car-blue","car","car-ruby","car-blue"];
+      fleet.forEach((file,index)=>{
+        const phase=400+index*(right-left)/fleet.length;
+        vehicle(file,left,right,651,96,phase,170,52,"car");
+      });
       for(let i=0;i<4;i++){
         const n=element("div","bird");by("life").append(n);
         actors.push({n,start:110,end:4610,y:173+i*12,speed:24+i*2,phase:780+i*41,w:23,h:18,type:"bird"});
@@ -709,7 +761,7 @@ window.createParis = function createParis(stage, onCamera, onExplore=()=>{}) {
   }
   function drawActors(){
     for(const a of actors){
-      const range=a.end-a.start,travel=(lifeTime*a.speed+a.phase)%(2*range);
+      const range=a.end-a.start,travel=(lifeTime*a.speed+a.phase)%(a.type==="car"?range:2*range);
       const reverse=travel>range;
       const x=a.start+(reverse?2*range-travel:travel);
       const displayedX=a.flip?a.end-(x-a.start):x;
@@ -764,12 +816,11 @@ window.createParis = function createParis(stage, onCamera, onExplore=()=>{}) {
       }finally{switching=false;}
     },
     focus(){view.focus({preventScroll:true});},
-    marker(x,y,label,actionLabel,action){
+    marker(x,y,label,action){
       const n=element("button","marker");n.type="button";
       n.style.left=x+"px";n.style.top=y+"px";
       n.setAttribute("aria-label",label);n.setAttribute("aria-controls","panel");
-      const name=element("strong","marker-name"), hint=element("span","marker-action");
-      name.textContent="✦ "+label;hint.textContent=actionLabel;n.append(name,hint);
+      const star=element("span");star.textContent="✦";star.setAttribute("aria-hidden","true");n.append(star);
       n.addEventListener("focus",()=>{if(opened&&n.matches(":focus-visible"))to(x,true);});
       n.addEventListener("click",action);by("markers").append(n);return n;
     },
@@ -779,88 +830,6 @@ window.createParis = function createParis(stage, onCamera, onExplore=()=>{}) {
     }
   };
 }
-
-;
-// qr.js
-// Byte-mode QR Model 2, version 6-L. Supports invitation URLs up to 134 UTF-8 bytes.
-window.drawParisQR = function (text, label) {
-  const message=new TextEncoder().encode(text);
-  if(message.length>134)return null;
-  const bits=[];
-  const append=(value,n)=>{for(let i=n-1;i>=0;i--)bits.push((value>>>i)&1);};
-  append(4,4);append(message.length,8);
-  for(const value of message)append(value,8);
-  append(0,Math.min(4,1088-bits.length));
-  while(bits.length%8)bits.push(0);
-  const data=[];
-  for(let i=0;i<bits.length;i+=8)data.push(bits.slice(i,i+8).reduce((x,b)=>2*x+b,0));
-  for(let i=0;data.length<136;i++)data.push(i%2?17:236);
-
-  function multiply(a,b){
-    let p=0;
-    while(b){if(b&1)p^=a;b>>>=1;a=(a<<1)^((a&128)?285:0);}
-    return p;
-  }
-  let generator=[1], root=1;
-  for(let i=0;i<18;i++){
-    const next=new Array(generator.length+1).fill(0);
-    generator.forEach((x,j)=>{next[j]^=x;next[j+1]^=multiply(x,root);});
-    generator=next;root=multiply(root,2);
-  }
-  const blocks=[data.slice(0,68),data.slice(68)];
-  const parity=blocks.map(block=>{
-    const work=block.concat(new Array(18).fill(0));
-    for(let i=0;i<68;i++){
-      const lead=work[i];
-      generator.forEach((x,j)=>{work[i+j]^=multiply(x,lead);});
-    }
-    return work.slice(68);
-  });
-  const stream=[];
-  for(const pair of [blocks,parity])for(let i=0;i<pair[0].length;i++)stream.push(pair[0][i],pair[1][i]);
-
-  const size=41, cells=Array.from({length:size},()=>new Array(size).fill(null));
-  function set(x,y,value){if(x>=0&&x<size&&y>=0&&y<size)cells[y][x]=value?1:0;}
-  function finder(x,y){
-    for(let dy=-4;dy<=4;dy++)for(let dx=-4;dx<=4;dx++){
-      const d=Math.max(Math.abs(dx),Math.abs(dy));set(x+dx,y+dy,d!==2&&d!==4);
-    }
-  }
-  for(let i=0;i<size;i++){set(6,i,i%2===0);set(i,6,i%2===0);}
-  finder(3,3);finder(size-4,3);finder(3,size-4);
-  for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++)
-    set(34+dx,34+dy,Math.max(Math.abs(dx),Math.abs(dy))!==1);
-  const format=0x77c4; // L error correction, mask pattern 0.
-  const bit=i=>(format>>>i)&1;
-  for(let i=0;i<6;i++)set(8,i,bit(i));
-  set(8,7,bit(6));set(8,8,bit(7));set(7,8,bit(8));
-  for(let i=9;i<15;i++)set(14-i,8,bit(i));
-  for(let i=0;i<8;i++)set(size-1-i,8,bit(i));
-  for(let i=8;i<15;i++)set(8,size-15+i,bit(i));
-  set(8,size-8,true);
-
-  let k=0,up=true;
-  for(let right=size-1;right>0;right-=2){
-    if(right===6)right=5;
-    for(let row=0;row<size;row++){
-      const y=up?size-1-row:row;
-      for(let x=right;x>=right-1;x--){
-        if(cells[y][x]!==null)continue;
-        const b=k<stream.length*8?(stream[k>>>3]>>>(7-(k&7)))&1:0;
-        cells[y][x]=b^(1-((x+y)&1));k++;
-      }
-    }
-    up=!up;
-  }
-  const canvas=document.createElement("canvas"),ctx=canvas.getContext("2d");
-  if(!ctx)return null;
-  canvas.className="qr";canvas.width=canvas.height=(size+8)*4;
-  canvas.setAttribute("role","img");canvas.setAttribute("aria-label",label);
-  ctx.fillStyle="#fff";ctx.fillRect(0,0,canvas.width,canvas.height);
-  ctx.fillStyle="#2f201d";
-  cells.forEach((row,y)=>row.forEach((cell,x)=>{if(cell)ctx.fillRect((x+4)*4,(y+4)*4,4,4);}));
-  return canvas;
-};
 
 ;
 // invitation.js
@@ -920,25 +889,73 @@ window.drawParisQR = function (text, label) {
       link(ui.directions,value.map)
     ];
   }
+  function actionButton(label, action, style="glass primary"){
+    const button=node("button",label,style);
+    button.type="button";
+    button.addEventListener("click",action);
+    return button;
+  }
+  function openDialog(title, type, body){
+    const dialog=node("dialog","","invitation-dialog "+type);
+    const bar=node("header","","dialog-bar"), heading=node("h2",title,"info-title");
+    heading.id="dialog-title";
+    dialog.setAttribute("aria-labelledby",heading.id);
+    const close=actionButton("×",()=>dialog.close(),"close");
+    close.setAttribute("aria-label","Close "+title);
+    close.autofocus=true;
+    bar.append(heading,close);
+    dialog.append(bar,body);
+    dialog.addEventListener("close",()=>dialog.remove(),{once:true});
+    document.body.append(dialog);
+    dialog.showModal();
+    return dialog;
+  }
   function album(){
-    const group=node("div","","gallery");
-    const photoList=config.album.photos||[];
-    for(const item of photoList){
-      const img=node("img");img.src=window.weddingAsset(item.src);img.alt=item.alt;img.loading="lazy";img.decoding="async";
-      if(photoList.length){const a=link(item.alt,img.src);if(a){a.textContent="";a.append(img);group.append(a);}else group.append(img);}
-    }
-    const self=addressUrl(location.origin+location.pathname);
-    if(self)self.searchParams.set("stop","album");
-    const albumLink=addressUrl(config.album.url)||self;
-    const parts=[group,link(ui.album,config.album.url)];
-    if(config.album.url&&config.album.qr){
-      const img=node("img","","qr");img.src=window.weddingAsset(config.album.qr);img.alt=ui.album;img.loading="lazy";
-      const a=link(ui.album,config.album.url);
-      if(a){a.textContent="";a.append(img);parts.push(a);}
-    }else if(albumLink){
-      parts.push(window.drawParisQR(albumLink.href,ui.album));
-    }
-    return parts;
+    const photos=config.album.photos||[];
+    const shared=link(ui.album,config.album.url);
+    if(!photos.length)return [shared];
+    const preview=node("img","","gallery-preview");
+    preview.src=window.weddingAsset(photos[0].src);preview.alt=photos[0].alt;
+    return [preview,actionButton("Open Photo Album",()=>{
+      let index=0, startX;
+      const body=node("div","","dialog-body");
+      const image=node("img"), counter=node("p","","album-counter");
+      counter.setAttribute("aria-live","polite");
+      function show(step=0){
+        index=(index+step+photos.length)%photos.length;
+        const photo=photos[index];
+        image.src=window.weddingAsset(photo.fullSrc||photo.src);image.alt=photo.alt;
+        counter.textContent=(index+1)+" / "+photos.length;
+      }
+      body.append(image);
+      if(photos.length>1){
+        const prev=actionButton("‹",()=>show(-1),"glass album-prev");
+        const next=actionButton("›",()=>show(1),"glass album-next");
+        prev.setAttribute("aria-label","Previous photo");next.setAttribute("aria-label","Next photo");
+        body.append(prev,next);
+        body.addEventListener("touchstart",e=>{startX=e.touches.length===1?e.touches[0].clientX:undefined;},{passive:true});
+        body.addEventListener("touchend",e=>{
+          if(startX!==undefined&&e.changedTouches.length===1){
+            const dx=e.changedTouches[0].clientX-startX;
+            if(Math.abs(dx)>40)show(dx<0?1:-1);
+          }
+          startX=undefined;
+        },{passive:true});
+      }
+      body.append(counter);
+      const dialog=openDialog("Photo album","album-dialog",body);
+      dialog.addEventListener("keydown",e=>{
+        if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();show(e.key==="ArrowLeft"?-1:1);}
+      });
+      show();
+    }),shared];
+  }
+  function openRsvp(){
+    const body=node("div","","dialog-body");
+    body.append(p(ui.replyBy.replace("{deadline}",config.rsvp.deadline)),rsvp());
+    const contact=link(config.contact.label,config.contact.url);
+    if(contact)body.append(contact);
+    openDialog("RSVP","rsvp-dialog",body);
   }
   function sendToSheet(endpoint, payload){
     // Match Strasbourg's URL-encoded form POST into a hidden iframe.
@@ -1035,7 +1052,7 @@ window.drawParisQR = function (text, label) {
           rsvpState.sending=false;send.disabled=back.disabled=false;send.textContent="Send ✦";error.textContent=ui.invalid;return;
         }
         setTimeout(()=>{rsvpState.result={name,count:size,sent:!!url};rsvpState.sending=false;
-          const visible=panel.querySelector(".guest-rsvp");if(visible)visible.replaceWith(rsvp());},700);
+          const visible=document.querySelector(".rsvp-dialog .guest-rsvp");if(visible)visible.replaceWith(rsvp());},700);
       });
       send.disabled=back.disabled=rsvpState.sending;controls.append(back,send);
       body.append(label,controls,error);
@@ -1058,8 +1075,17 @@ window.drawParisQR = function (text, label) {
       }
       case "reception":return venue(config.reception);
       case "album":return album();
-      case "rsvp":return [p(ui.replyBy.replace("{deadline}",config.rsvp.deadline)),rsvp(),link(config.contact.label,config.contact.url)];
-      case "gifts":return [p(config.gifts.message),link(ui.registry,config.gifts.registry),link(config.contact.label,config.contact.url)];
+      case "rsvp":return [p(ui.replyBy.replace("{deadline}",config.rsvp.deadline)),actionButton("Open RSVP",openRsvp)];
+      case "gifts":{
+        const list=node("dl","","wedding-list");
+        for(const [label,value] of [["Whish Money",config.gifts.whishMoney],["Bank account",config.gifts.bankAccount]]){
+          if(!value)continue;
+          const entry=node("div"),account=node("dd",value);
+          account.dir="ltr";
+          entry.append(node("dt",label),account);list.append(entry);
+        }
+        return [p(config.gifts.message),list,link(ui.registry,config.gifts.registry),link(config.contact.label,config.contact.url)];
+      }
       case "farewell":return [p(config.farewell),node("p",couple,"venue"),link(config.contact.label,config.contact.url)];
       default:return [];
     }
@@ -1076,9 +1102,9 @@ window.drawParisQR = function (text, label) {
     const stop=stops[index];if(!stop)return;
     menuOpen(false);activePanel=index;lastTrigger=trigger;
     if(move)camera.to(stop.x);
-    const heading=node("h2",stop.id==="welcome"?couple:stop.title,"info-title");
+    const heading=node("h2",stop.id==="welcome"?couple:stop.id==="rsvp"?ui.rsvp:stop.id==="gifts"?"Wedding List":stop.title,"info-title");
     heading.id="info-title";heading.tabIndex=-1;
-    content.replaceChildren(node("p",stop.location,"kicker"),heading,...describe(stop).filter(Boolean));
+    content.replaceChildren(heading,...describe(stop).filter(Boolean));
     panel.hidden=false;panel.scrollTop=0;updateNav(index);heading.focus({preventScroll:true});
     by("hero").hidden=true;
   }
@@ -1123,7 +1149,7 @@ window.drawParisQR = function (text, label) {
     loading=true;by("retry").hidden=true;by("open").disabled=true;by("open").hidden=true;
     const mode=config.defaultMode==="night"?"night":"day";
     const albumFiles=(config.album.photos||[]).map(photo=>photo.src).filter(Boolean);
-    if(config.album.qr)albumFiles.push(config.album.qr);
+
     const tasks=camera.preloadImages(albumFiles);
     if(audio)tasks.push(loadMusic());
     const progress=by("asset-progress");progress.max=tasks.length;progress.value=0;
@@ -1171,7 +1197,7 @@ window.drawParisQR = function (text, label) {
   });
   stops.forEach((stop,i)=>{
     const label=stop.id==="rsvp"?ui.rsvp:stop.title;
-    const marker=camera.marker(stop.x,layout.y,label,ui.stationAction||"Tap to open",()=>{
+    const marker=camera.marker(stop.x,layout.y,label,()=>{
       if(stop.id==="welcome")camera.sparkle();
       select(i,marker,false);
     });
@@ -1187,7 +1213,7 @@ window.drawParisQR = function (text, label) {
     finally{button.disabled=false;button.removeAttribute("aria-busy");}
   });
   document.addEventListener("keydown",e=>{
-    if(e.key!=="Escape")return;
+    if(e.key!=="Escape"||document.querySelector(".invitation-dialog[open]"))return;
     if(!menu.hidden){menuOpen(false);by("menu-button").focus();}
     else if(!panel.hidden)closePanel();
   });
