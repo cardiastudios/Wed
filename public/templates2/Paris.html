@@ -32,13 +32,13 @@ button:disabled { cursor:default; opacity:.5; }
 .view.dragging { cursor:grabbing; }
 .scene { position:absolute; inset:0 auto auto 0; transform-origin:0 0; width:var(--world-width); height:820px; }
 .plane { position:absolute; top:0; left:0; width:var(--world-width); height:820px; pointer-events:none; }
-.sky { background:linear-gradient(#8eacbf,#f4cca9 67%,#6d777b); }
+.sky { isolation:isolate; background:linear-gradient(#8eacbf,#f4cca9 67%,#6d777b); }
 .sky img { position:absolute; inset:-2% -10%; width:120%; height:100%; object-fit:cover; transform:translateX(var(--sky-shift,0px)); }
 .cloud { position:absolute; inset:0; pointer-events:none; background:radial-gradient(ellipse at 42% 25%,#fff4de39,transparent 32%),radial-gradient(ellipse at 85% 15%,#f9ebdb26,transparent 25%); animation:cloud 24s ease-in-out infinite alternate; }
 @keyframes cloud { to { transform:translateX(4%); } }
 .layer,.tone,.piece { position:absolute; pointer-events:none; }
 .layer { left:0; right:0; height:100%; }
-.tone { inset:0; opacity:0; transition:opacity .95s ease; }
+.tone { inset:0; opacity:0; transition:opacity 1.35s ease-in-out; }
 .tone.current { opacity:1; }
 .plate { position:absolute; left:0; top:0; width:var(--world-width); height:820px; }
 .city-tile { position:absolute; top:0; height:820px; }
@@ -106,7 +106,8 @@ label { display:grid; font-size:11px; gap:2px; margin-bottom:4px; }
 input,select,textarea { width:100%; border:1px solid #ad8a7b; background:#fffbf1; color:var(--ink); border-radius:3px; padding:7px; min-height:41px; font-size:16px; }
 form .glass { justify-self:start; }
 .form-status { color:#6f433e; font-size:12px!important; }
-.gate { position:absolute; z-index:12; inset:0; display:grid; place-items:center; padding:22px; background:linear-gradient(#201c29ce,#30222ee9); }
+.gate { position:absolute; z-index:12; inset:0; display:grid; place-items:center; padding:22px; background:linear-gradient(#201c29,#30222e); }
+.stage:has(> #gate:not([hidden])) > :not(#gate):not(noscript) { visibility:hidden; }
 .gate-card { border:1px solid #e4bf9169; padding:28px 20px 20px; text-align:center; width:min(100%,340px); background:linear-gradient(138deg,#4a3339eb,#26202eea); box-shadow:0 13px 45px #20152280; }
 .gate-brand { color:#f4d7a9; letter-spacing:.16em; text-transform:uppercase; font-size:10px; margin:8px 0 20px; }
 .gate h1 { font:400 clamp(38px,9vw,57px)/.92 var(--serif); letter-spacing:-.06em; margin:0 0 12px; text-wrap:balance; }
@@ -148,8 +149,14 @@ form .glass { justify-self:start; }
 .bird { position:absolute; font:23px var(--serif); color:#3a303b; opacity:.55; }
 .night .bird { opacity:.20; }
 .marker { position:absolute; z-index:2; pointer-events:auto; display:grid; place-items:center; width:52px; height:52px; padding:0; border-radius:50%; border:1px solid #f8d59b; background:#34232afa; color:#fff0cf; transform:translate(-50%,-50%); box-shadow:0 0 16px #ffc66fac; touch-action:none; font:26px/1 Georgia,serif; }
-.marker span { animation:station-glow 2.3s ease-in-out infinite alternate; text-shadow:0 0 9px #ffc36d; }
-@keyframes station-glow { to { opacity:.72; } }
+.marker-arrow {
+  width:22px; height:18px; background:#fff0bc;
+  clip-path:polygon(0 0,100% 0,100% 15%,0 15%,0 26%,100% 26%,50% 100%,0 26%);
+  animation:station-drift 1.8s ease-in-out infinite;
+}
+.marker { animation:station-halo 1.8s ease-in-out infinite; }
+@keyframes station-drift { 50% { transform:translateY(3px); } }
+@keyframes station-halo { 50% { box-shadow:0 0 19px 5px #ffc66fab; } }
 .marker:hover { background:#604232; }
 @media (prefers-reduced-motion:reduce) { *,*::before { animation:none!important; transition:none!important; } }
 
@@ -256,6 +263,22 @@ form .glass { justify-self:start; }
 .baguette-board { position:relative; margin-bottom:2px; padding:3px 5px; border:1px solid #d6b87c; border-radius:4px; background:#164337; box-shadow:1px 2px 4px #13191090; text-align:center; white-space:nowrap; font:700 12px/1.07 Georgia,serif; }
 .baguette-board small { display:block; margin-top:2px; font:600 8px/1 system-ui,sans-serif; letter-spacing:.04em; }
 .night .baguette-board { background:#17382f; color:#ffe0a5; }
+
+
+
+.street-lamp {
+  position:absolute; top:534px; width:36px; height:101px; transform:translateX(-50%);
+  pointer-events:none; background:url("https://www.cardiastudios.com/media/living-paris/paris-lamp.webp") center bottom/auto 100% no-repeat;
+  transition:filter 1.35s ease-in-out;
+}
+.street-lamp-glass {
+  position:absolute; top:12%; left:50%; width:28px; height:25px;
+  transform:translate(-50%,-50%); opacity:0; transition:opacity 1.35s ease-in-out;
+  background:radial-gradient(ellipse,#fff0baeb 0%,#ffcc7785 25%,#e8984140 49%,transparent 71%);
+}
+.night .street-lamp { filter:brightness(.83); }
+.night .street-lamp-glass { opacity:1; }
+.hero,.baguette-board { transition:color 1.35s ease-in-out,background-color 1.35s ease-in-out,text-shadow 1.35s ease-in-out; }
 </style>
 </head>
 <body>
@@ -274,6 +297,7 @@ form .glass { justify-self:start; }
         <div id="foreground" class="plane foreground" aria-hidden="true"></div>
         <div id="light" class="plane light" aria-hidden="true"></div>
         <div class="plane street-signs">
+          <div id="street-lamps" aria-hidden="true"></div>
           <aside class="baguette-sign" aria-label="Paris directions in baguettes">
             <div class="baguette-board"><span>← Tour Eiffel</span><small>12 baguettes</small></div>
             <div class="baguette-board"><span>Le Louvre →</span><small>30 baguettes</small></div>
@@ -305,7 +329,7 @@ form .glass { justify-self:start; }
         <span class="seal" aria-hidden="true">C</span>
         <p id="gate-brand" class="gate-brand"></p>
         <h1 id="gate-title"></h1>
-        <p id="gate-couple" class="gate-couple"></p>
+        <p id="gate-couple" class="gate-couple" hidden></p>
         <button id="open" class="glass primary" type="button" disabled hidden>Open invitation</button>
         <button id="retry" class="glass" type="button" hidden>Retry</button>
         <progress id="asset-progress" class="asset-progress" value="0" max="1" aria-label="Invitation loading progress"></progress>
@@ -465,7 +489,7 @@ window.createParis = function createParis(stage, onCamera, onExplore=()=>{}) {
   for(const id of ["sky","far","city","water","promenade","foreground"]){
     roots[id]=by(id);layers[id]={};
     for(const tone of modes){
-      const layer=element("div","tone");
+      const layer=element("div","tone");layer.dataset.mode=tone;
       roots[id].append(layer);layers[id][tone]=layer;
     }
   }
@@ -516,18 +540,21 @@ window.createParis = function createParis(stage, onCamera, onExplore=()=>{}) {
       ...tileIndices().map(i=>tile(tone,i,priority))
     ]);
   }
-  function showMode(tone){
+  async function showMode(tone, fade=false){
+    const outgoing=[];
     for(const id of Object.keys(roots)){
       const chosen=layers[id][tone], previous=layers[id][mode];
-      roots[id].append(chosen);
+      chosen.style.zIndex="1";
       chosen.classList.add("current");
-      if(previous!==chosen)setTimeout(()=>{
-        if(mode!==previous.dataset.mode) previous.classList.remove("current");
-      },980);
-      previous.dataset.mode=mode;
-      chosen.dataset.mode=tone;
+      if(previous!==chosen){
+        previous.style.zIndex="0";
+        outgoing.push(previous);
+      }
     }
-    mode=tone; stage.classList.toggle("night",tone==="night");
+    mode=tone;
+    stage.classList.toggle("night",tone==="night");
+    if(fade&&!reduced.matches)await new Promise(resolve=>setTimeout(resolve,1380));
+    for(const layer of outgoing)layer.classList.remove("current");
   }
   function queueArt(){
     if(!opened) return;
@@ -696,6 +723,12 @@ window.createParis = function createParis(stage, onCamera, onExplore=()=>{}) {
     artImage.alt="";artImage.src=art(file);n.append(artImage);
     by("life").append(n);actors.push({n,start,end,y,speed,phase,w,h,type});
   }
+  for(const x of [214,545,945,1335,1750,2190,2585,3030,3460,3875,4300,4695]){
+    const lamp=element("i","street-lamp");
+    lamp.style.left=x+"px";
+    lamp.append(element("span","street-lamp-glass"));
+    by("street-lamps").append(lamp);
+  }
   const ambientV=element("div","ripples");by("water").append(ambientV);
   const motes=element("div","motes"), fountain=element("div","fountain");
   by("light").append(motes,fountain);visibility?.observe(fountain);
@@ -801,7 +834,7 @@ window.createParis = function createParis(stage, onCamera, onExplore=()=>{}) {
         ...albumFiles.map(file=>image(file,"auto",window.weddingAsset(file)))
       ];
     },
-    async prepare(first,x){arrival=x;resize();await essential(first,"high");showMode(first);},
+    async prepare(first,x){arrival=x;resize();await essential(first,"high");await showMode(first);},
     open(){to(arrival,true);opened=true;queueArt();startLife();},
     to,
     async change(){
@@ -812,7 +845,7 @@ window.createParis = function createParis(stage, onCamera, onExplore=()=>{}) {
         await Promise.all([essential(next,"high"),setDecor(next)]);
         // Camera can move while the new palette decodes.
         await Promise.all(tileIndices().map(i=>tile(next,i,"high")));
-        showMode(next);queueArt();return next;
+        await showMode(next,true);queueArt();return next;
       }finally{switching=false;}
     },
     focus(){view.focus({preventScroll:true});},
@@ -820,7 +853,7 @@ window.createParis = function createParis(stage, onCamera, onExplore=()=>{}) {
       const n=element("button","marker");n.type="button";
       n.style.left=x+"px";n.style.top=y+"px";
       n.setAttribute("aria-label",label);n.setAttribute("aria-controls","panel");
-      const star=element("span");star.textContent="✦";star.setAttribute("aria-hidden","true");n.append(star);
+      const arrow=element("span","marker-arrow");arrow.setAttribute("aria-hidden","true");n.append(arrow);
       n.addEventListener("focus",()=>{if(opened&&n.matches(":focus-visible"))to(x,true);});
       n.addEventListener("click",action);by("markers").append(n);return n;
     },
@@ -974,7 +1007,7 @@ window.createParis = function createParis(stage, onCamera, onExplore=()=>{}) {
     setTimeout(()=>submission.remove(),1500);
   }
   const rsvpState={step:1,message:"",result:null,sending:false};
-  const guests=Array.from({length:guestLimit},(_,i)=>({name:named[i]||"",locked:!!named[i],attending:"Yes",slot:"Guest "+(i+1)}));
+  const guests=Array.from({length:guestLimit},(_,i)=>({name:named[i]||"",locked:!!named[i],attending:"",slot:"Guest "+(i+1)}));
   const guestNames=names=>names.length===2?names.join(" and "):names.length>2?names.slice(0,-1).join(", ")+" and "+names[names.length-1]:names[0]||"Guest";
 
   function rsvp(){
@@ -1007,23 +1040,20 @@ window.createParis = function createParis(stage, onCamera, onExplore=()=>{}) {
             const l=node("label"),radio=node("input");radio.type="radio";radio.name="attending-"+i;radio.value=answer;radio.checked=guest.attending===answer;
             radio.addEventListener("change",()=>{
               const keepScrollTop=list.scrollTop;
-              guest.attending=answer;guest.manual=true;total.textContent="Number of attending guests: "+count();
+              guest.attending=answer;error.textContent="";total.textContent="Number of attending guests: "+count();
               requestAnimationFrame(()=>{list.scrollTop=keepScrollTop;});
             });
             l.append(radio,node("span",answer));row.append(l);
           }
           name.addEventListener("input",()=>{
-            const hasName=!!guest.name.trim();guest.name=name.value;
-            if(!hasName&&guest.name.trim()&&!guest.manual){
-              guest.attending="Yes";row.querySelector('input[value="Yes"]').checked=true;
-            }
+            guest.name=name.value;
             total.textContent="Number of attending guests: "+count();error.textContent="";
           });
           field.append(legend,name,row);list.append(field);
         });
         body.append(list,total,error,button("Continue →",()=>{
           if(!guests.some(g=>g.name.trim())){error.textContent="Please enter at least one guest name.";return;}
-          guests.filter(g=>!g.name.trim()).forEach(g=>{g.attending="No";});
+          if(guests.some(g=>g.name.trim()&&!g.attending)){error.textContent="Please choose Yes or No for each named guest.";return;}
           rsvpState.step=2;render();body.querySelector("textarea").focus();
         }));
         return;
