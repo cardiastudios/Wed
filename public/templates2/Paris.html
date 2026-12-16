@@ -394,7 +394,7 @@ window.wedding = {
   ui: {
     details:"Details", rsvp:"RSVP", open:"Open invitation", retry:"Retry", skip:"Open wedding details",
     loading:"Loading the first view of Paris…", failed:"The first view could not load. Retry or open the wedding details.",
-    hint:"Swipe left or right to explore", night:"Switch to night", day:"Switch to day", preparing:"Preparing the new light…",
+    hint:"Swipe left or right to explore", night:"Switch to night", day:"Switch to day",
     modeError:"The alternate light could not load. Please try again.", musicOff:"Play music", musicOn:"Mute music",
     begin:"Begin the journey", continue:"Continue", restart:"Return to the beginning", close:"Close details",
     prev:"Previous location", directions:"Get directions", album:"Open the shared album",
@@ -1237,7 +1237,6 @@ window.createParis = function createParis(stage, onCamera, onExplore=()=>{}) {
   by("retry").addEventListener("click",load);
   by("theme").addEventListener("click",async()=>{
     const button=by("theme");button.disabled=true;button.setAttribute("aria-busy","true");
-    by("notice").textContent=ui.preparing;
     try{modeButton(await camera.change());by("notice").textContent="";}
     catch{by("notice").textContent=ui.modeError;}
     finally{button.disabled=false;button.removeAttribute("aria-busy");}
