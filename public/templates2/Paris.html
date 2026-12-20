@@ -39,6 +39,10 @@ button:disabled { cursor:default; opacity:.5; }
 .layer,.tone,.piece { position:absolute; pointer-events:none; }
 .layer { left:0; right:0; height:100%; }
 .tone { inset:0; opacity:0; transition:opacity 1.35s ease-in-out; }
+.tone[data-mode="day"] { opacity:1; transition:none; z-index:0; }
+.tone[data-mode="night"] { z-index:1; }
+.switching .tone[data-mode="night"] { will-change:opacity; }
+.night-settled .tone[data-mode="day"] { visibility:hidden; }
 .tone.current { opacity:1; }
 .plate { position:absolute; left:0; top:0; width:var(--world-width); height:820px; }
 .city-tile { position:absolute; top:0; height:820px; }
@@ -166,7 +170,7 @@ form .glass { justify-self:start; }
 @keyframes wing { from { rotate:-14deg; } to { rotate:25deg; } }
 
 .sky .tone[data-mode="night"] img { filter:brightness(.73) saturate(.77); }
-.actor-face,.vehicle-art { transition:filter .85s ease; }
+.actor-face,.vehicle-art { transition:none; }
 .vehicle-art { display:block; width:100%; height:100%; }
 .vehicle::before,.vehicle::after { content:""; position:absolute; pointer-events:none; opacity:0; transition:opacity .85s ease; }
 .night .vehicle::before,.night .vehicle::after { opacity:1; }
@@ -269,7 +273,7 @@ form .glass { justify-self:start; }
 .street-lamp {
   position:absolute; top:534px; width:36px; height:101px; transform:translateX(-50%);
   pointer-events:none; background:url("https://www.cardiastudios.com/media/living-paris/paris-lamp.webp") center bottom/auto 100% no-repeat;
-  transition:filter 1.35s ease-in-out;
+  transition:none;
 }
 .street-lamp-glass {
   position:absolute; top:12%; left:50%; width:28px; height:25px;
@@ -279,6 +283,31 @@ form .glass { justify-self:start; }
 .night .street-lamp { filter:brightness(.83); }
 .night .street-lamp-glass { opacity:1; }
 .hero,.baguette-board { transition:color 1.35s ease-in-out,background-color 1.35s ease-in-out,text-shadow 1.35s ease-in-out; }
+
+/* stronger night lights: cars, boats and street lamps */
+.night .vehicle::before,.night .vehicle::after { mix-blend-mode:screen; }
+.vehicle::before,.vehicle::after { z-index:2; }
+.vehicle-art { position:relative; z-index:1; }
+.vehicle-car::before { top:38%; right:-150px; left:auto; width:154px; height:46px; border-radius:0; box-shadow:none;
+  background:linear-gradient(90deg,#fff0c4d0 0%,#ffe3a070 40%,#ffe1a000 100%);
+  clip-path:polygon(0 18%,100% 0,100% 100%,0 42%); filter:blur(2px); }
+.vehicle-car::after { inset:20% -16px 30% -16px; width:auto; height:auto; border-radius:0; box-shadow:none;
+  background:radial-gradient(circle 7px at calc(100% - 20px) 42%,#fffdf0,#fff2c8 40%,transparent 100%),
+    radial-gradient(ellipse 30px 20px at calc(100% - 20px) 42%,#ffdf98c0,transparent 100%),
+    radial-gradient(circle 5px at 17px 55%,#ff6a52,#ff4632 50%,transparent 100%),
+    radial-gradient(ellipse 22px 14px at 17px 55%,#ff3b2a99,transparent 100%); }
+.vehicle-boat::before { inset:-20px 0 -44px 0;
+  background:radial-gradient(ellipse 14px 18px at 32% 41%,#fff3c4 0%,#ffd98a 45%,#ffc06000 100%),radial-gradient(ellipse 14px 18px at 40.5% 41%,#fff3c4 0%,#ffd98a 45%,#ffc06000 100%),radial-gradient(ellipse 14px 18px at 48.5% 41%,#fff3c4 0%,#ffd98a 45%,#ffc06000 100%),radial-gradient(ellipse 14px 18px at 57% 41%,#fff3c4 0%,#ffd98a 45%,#ffc06000 100%),radial-gradient(ellipse 14px 18px at 65% 41%,#fff3c4 0%,#ffd98a 45%,#ffc06000 100%),radial-gradient(ellipse 14px 18px at 73% 41%,#fff3c4 0%,#ffd98a 45%,#ffc06000 100%),
+    radial-gradient(ellipse 30% 34px at 53% 39%,#ffb54ea0,#ffa84a55 55%,transparent 100%),
+    radial-gradient(ellipse 42% 34px at 53% calc(100% - 30px),#ffc66ac0,transparent 80%); }
+.vehicle-boat::after { top:2%; left:88%; width:8px; height:8px; border-radius:50%; background:#fffbe6; box-shadow:0 0 12px 5px #ffe08fe6,0 0 34px 12px #ffc35a80; }
+.street-lamp-glass { top:11%; width:70px; height:64px; background:radial-gradient(ellipse,#fffbe6 0%,#fff0bce0 12%,#ffcf78a8 30%,#f0a24a50 52%,transparent 72%); }
+.street-lamp::after { content:""; position:absolute; left:50%; bottom:-10px; width:120px; height:26px; transform:translateX(-50%); border-radius:50%;
+  background:radial-gradient(ellipse,#ffd892a6 0%,#f5b05a52 42%,transparent 72%); opacity:0; transition:opacity 1.35s ease-in-out; mix-blend-mode:screen; pointer-events:none; }
+.night .street-lamp::after { opacity:1; }
+.night .street-lamp { filter:none; }
+.lantern-glow { background:radial-gradient(ellipse,#ffc2756e 0%,#f4a5433a 34%,transparent 71%); }
+.night .vignette { background:linear-gradient(180deg,#251f2e72,transparent 21%,transparent 74%,#1d252430 89%,#15171a8c),linear-gradient(90deg,#251f2b20,transparent 11%,transparent 87%,#251f2b25); }
 </style>
 </head>
 <body>
@@ -540,21 +569,23 @@ window.createParis = function createParis(stage, onCamera, onExplore=()=>{}) {
       ...tileIndices().map(i=>tile(tone,i,priority))
     ]);
   }
+  /* Day stays underneath and never fades; only the night set fades in or out on top of it.
+     Half the layers animate, and there is no see-through dip halfway through the fade. */
+  let settleTimer=0;
   async function showMode(tone, fade=false){
-    const outgoing=[];
+    clearTimeout(settleTimer);
+    stage.classList.remove("night-settled");
+    const animate=fade&&!reduced.matches;
+    if(animate){stage.classList.add("switching");await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));}
     for(const id of Object.keys(roots)){
-      const chosen=layers[id][tone], previous=layers[id][mode];
-      chosen.style.zIndex="1";
-      chosen.classList.add("current");
-      if(previous!==chosen){
-        previous.style.zIndex="0";
-        outgoing.push(previous);
-      }
+      layers[id].day.classList.add("current");
+      layers[id].night.classList.toggle("current",tone==="night");
     }
     mode=tone;
     stage.classList.toggle("night",tone==="night");
-    if(fade&&!reduced.matches)await new Promise(resolve=>setTimeout(resolve,1380));
-    for(const layer of outgoing)layer.classList.remove("current");
+    if(animate)await new Promise(resolve=>setTimeout(resolve,1380));
+    stage.classList.remove("switching");
+    if(tone==="night")settleTimer=setTimeout(()=>stage.classList.add("night-settled"),60);
   }
   function queueArt(){
     if(!opened) return;
@@ -569,7 +600,7 @@ window.createParis = function createParis(stage, onCamera, onExplore=()=>{}) {
       const neighbor=indices[indices.length-1]+1;
       if(neighbor<=LAST_TILE) tile(mode,neighbor,"low").catch(()=>{});
       essential(mode==="day"?"night":"day","low").catch(()=>{});
-    },1300);
+    },400);
   }
   let lastTileKey="",afterEiffel=false;
   function paint(){
@@ -746,7 +777,7 @@ window.createParis = function createParis(stage, onCamera, onExplore=()=>{}) {
   function startLife(){
     const alternate=mode==="day"?"night":"day";
     setDecor(mode).catch(()=>{});
-    if(!navigator.connection?.saveData)setTimeout(()=>setDecor(alternate).catch(()=>{}),3200);
+    if(!navigator.connection?.saveData)setTimeout(()=>setDecor(alternate).catch(()=>{}),900);
     Promise.all(["walk-woman","walk-man","boat","car","walk-dog","walk-cycle","car-ruby","car-blue"].map(file=>image(file,"low"))).then(()=>{
       [
         ["walk-woman",130,710,639,42,80,false],["walk-man",170,740,641,39,61,false],
@@ -1180,8 +1211,9 @@ window.createParis = function createParis(stage, onCamera, onExplore=()=>{}) {
     const mode=config.defaultMode==="night"?"night":"day";
     const albumFiles=(config.album.photos||[]).map(photo=>photo.src).filter(Boolean);
 
-    const tasks=camera.preloadImages(albumFiles);
-    if(audio)tasks.push(loadMusic());
+    const within=(job,ms)=>Promise.race([Promise.resolve(job).catch(()=>{}),new Promise(resolve=>setTimeout(resolve,ms))]);
+    const tasks=camera.preloadImages(albumFiles).map(job=>within(job,20000));
+    if(audio)tasks.push(within(loadMusic(),10000));
     const progress=by("asset-progress");progress.max=tasks.length;progress.value=0;
     let loaded=0;
     function update(){progress.value=loaded;by("loading").textContent="Loading invitation… "+Math.min(99,Math.floor(100*loaded/tasks.length))+"%";}
