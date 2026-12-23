@@ -353,6 +353,21 @@ const ui = {
   const guests=Array.from({length:guestLimit},(_,i)=>({name:named[i]||"",locked:!!named[i],attending:"Yes",slot:"Guest "+(i+1)}));
   const guestNames=names=>names.length===2?names.join(" and "):names.length>2?names.slice(0,-1).join(", ")+" and "+names[names.length-1]:names[0]||"Guest";
 
+  function markRsvpDone(body){
+    requestAnimationFrame(()=>{
+      const dlg=body.closest("dialog");
+      if(dlg){
+        const h=dlg.querySelector("h2");if(h)h.textContent="Thank you";
+        dlg.querySelectorAll("p, a").forEach(el=>{if(!body.contains(el)&&!el.closest(".dialog-bar, header"))el.style.display="none";});
+      }
+      document.querySelectorAll("button").forEach(b=>{
+        if(b.textContent.trim()!=="Open RSVP")return;
+        const card=b.parentElement;b.style.display="none";
+        card.querySelectorAll("p").forEach((el,i)=>{if(i)el.style.display="none";else el.textContent="Your RSVP has been received.";});
+        const h=card.querySelector("h2");if(h&&/kindly|rsvp/i.test(h.textContent))h.textContent="Thank you";
+      });
+    });
+  }
   function rsvp(){
     const body=node("div","","guest-rsvp");
     function render(){
@@ -361,7 +376,7 @@ const ui = {
       if(rsvpState.result){
         const result=rsvpState.result;
         const status=node("p",result.sent?"Thank you, "+result.name+"! Your RSVP was sent for "+result.count+" "+(result.count===1?"guest":"guests")+".": "Thank you, "+result.name+"! "+ui.previewed,"form-status");
-        status.setAttribute("role","status");body.append(status);
+        status.setAttribute("role","status");body.append(status);markRsvpDone(body);
         const done=node("button","See the lanterns","button");done.type="button";
         done.addEventListener("click",()=>by("rsvp-dialog").close());body.append(done);return;
       }
