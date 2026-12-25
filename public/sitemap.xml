@@ -1,8 +1,96 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://www.cardiastudios.com/</loc>
+    <lastmod>2026-12-25</lastmod>
     <priority>0.8</priority>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A1_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A3_2.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A0_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A10_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A19_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A19_2.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A19_3.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A17_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A17_2.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A17_3.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A18_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A18_2.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A18_4.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A15_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A15_3.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A15_4.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A14_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A14_2.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A14_3.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A16_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A16_3.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A16_4.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A13_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A13_2.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A13_4.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A12_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A12_3.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A12_4.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A11_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A11_2.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A11_3.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A10_2.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A10_3.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A9_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A9_2.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A9_3.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A0_2.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A0_3.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A1_2.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A1_3.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A2_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A2_2.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A2_3.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A3_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A3_3.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A4_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A4_2.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A4_3.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A5_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A5_2.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A5_3.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A6_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A6_2.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A6_3.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A7_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A7_2.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A7_3.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A8_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A8_2.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A8_3.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A8B_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A8B_2.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A8B_3.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/B1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/B1_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/B1_2.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/B2.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/B2_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/B2_2.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/WB2_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/WB2_2.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/WB2_3.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/B3.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/B3_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/B3_2.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/B4.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/B4_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/B4_2.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/B5.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/B5_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/B5_2.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/B6.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/B6_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/B6_2.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/SE1_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/SE1_2.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/SE1_3.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.cardiastudios.com/digital-wedding-invitations/</loc>
@@ -11,19 +99,71 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://www.cardiastudios.com/es/invitaciones-digitales-boda/"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://www.cardiastudios.com/it/partecipazioni-matrimonio-digitali/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.cardiastudios.com/digital-wedding-invitations/"/>
+    <lastmod>2026-12-25</lastmod>
     <priority>0.8</priority>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A19_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A17_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A18_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A15_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A13_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A16_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A14_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A12_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A10_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A8B_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A0_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/B2.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.cardiastudios.com/online-wedding-invitations/</loc>
+    <lastmod>2026-12-25</lastmod>
     <priority>0.8</priority>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A17_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A15_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A16_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A19_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A12_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A14_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A18_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A13_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A8B_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A0_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A10_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/B2.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.cardiastudios.com/online-rsvp-wedding-invitations/</loc>
+    <lastmod>2026-12-25</lastmod>
     <priority>0.8</priority>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A18_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A16_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A19_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A14_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A15_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A8B_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A17_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A12_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A13_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/B2.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A0_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A10_1.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.cardiastudios.com/wedding-invitation-designer/</loc>
+    <lastmod>2026-12-25</lastmod>
     <priority>0.8</priority>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A15_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A19_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A13_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A17_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A16_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A18_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A12_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A14_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/B2.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A8B_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A10_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A0_1.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.cardiastudios.com/fr/faire-part-mariage-digital/</loc>
@@ -32,7 +172,20 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://www.cardiastudios.com/es/invitaciones-digitales-boda/"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://www.cardiastudios.com/it/partecipazioni-matrimonio-digitali/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.cardiastudios.com/digital-wedding-invitations/"/>
+    <lastmod>2026-12-25</lastmod>
     <priority>0.8</priority>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A16_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A19_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A17_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A18_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A15_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A14_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A12_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A10_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A8B_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A13_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A0_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/B2.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.cardiastudios.com/es/invitaciones-digitales-boda/</loc>
@@ -41,7 +194,20 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://www.cardiastudios.com/es/invitaciones-digitales-boda/"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://www.cardiastudios.com/it/partecipazioni-matrimonio-digitali/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.cardiastudios.com/digital-wedding-invitations/"/>
+    <lastmod>2026-12-25</lastmod>
     <priority>0.8</priority>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A15_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A17_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A19_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A18_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A16_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A14_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A12_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A0_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A8B_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A13_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A10_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/B2.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.cardiastudios.com/it/partecipazioni-matrimonio-digitali/</loc>
@@ -50,9 +216,83 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://www.cardiastudios.com/es/invitaciones-digitales-boda/"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://www.cardiastudios.com/it/partecipazioni-matrimonio-digitali/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.cardiastudios.com/digital-wedding-invitations/"/>
+    <lastmod>2026-12-25</lastmod>
     <priority>0.8</priority>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A17_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A15_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A14_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A19_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A16_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A18_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A12_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A8B_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A0_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A13_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A10_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/B2.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.cardiastudios.com/digital-wedding-invitations-lebanon/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A1_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A3_2.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A0_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A10_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A10_2.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A10_3.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A9_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A9_2.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A9_3.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A0_2.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A0_3.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A1_2.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A1_3.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A2_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A2_2.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A2_3.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A3_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A3_3.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A4_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A4_2.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A4_3.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A5_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A5_2.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A5_3.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A6_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A6_2.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A6_3.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A7_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A7_2.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A7_3.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A8_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A8_2.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A8_3.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A8B_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A8B_2.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/A8B_3.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/B1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/B1_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/B1_2.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/B2.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/B2_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/B2_2.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/WB2_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/WB2_2.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/WB2_3.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/B3.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/B3_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/B3_2.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/B4.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/B4_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/B4_2.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/B5.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/B5_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/B5_2.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/B6.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/B6_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/B6_2.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/SE1_1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/SE1_2.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.cardiastudios.com/AB/SE1_3.webp</image:loc></image:image>
   </url>
 </urlset>
